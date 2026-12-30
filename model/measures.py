@@ -32,7 +32,7 @@ def of_line(table, extra=""):
 
 
 add("Amounts", "Ledger amount", of_line("Ledger"), POUNDS)
-add("Amounts", "Budget amount", of_line("Plan", ', 'Version'[version] = "Budget"'), POUNDS)
+add("Amounts", "Budget amount", of_line("Plan", ", 'Version'[version] = \"Budget\""), POUNDS)
 add("Amounts", "Forecast to come", """
 VAR latest = MAXX ( FILTER ( ALL ( 'Version' ), 'Version'[version] <> "Budget" && 'Version'[known_to] <= MAX ( 'Month'[month_start] ) ), 'Version'[version_sort] )
 """[1:] + PICKED + """RETURN
@@ -110,7 +110,7 @@ add("Comments", "Comments missing", """COUNTROWS ( FILTER ( VALUES ( 'Line'[line
 add("Comments", "Colour of comment", """IF ( [Comment] = "No comment yet", "#c2410c", "#1b2733" )""")
 
 # ---- checks before the pack goes out. An effect is what putting it right would add to the month's profit.
-ALL_PROFIT = "Account[account] >= 4000"
+ALL_PROFIT = "'Account'[account] >= 4000"
 add("Checks", "Sales not in the ledger", """
 VAR tills = SUM ( 'Tills'[gross_sales] ) - SUM ( 'Tills'[discount] ) - SUM ( 'Tills'[refund] ) - SUM ( 'Tills'[cost] ) + SUM ( 'Tills'[restocked] )
 RETURN ROUND ( tills - CALCULATE ( SUM ( 'Ledger'[amount] ), 'Account'[account] >= 4000 && 'Account'[account] < 6000 ), 2 )""", POUNDS)

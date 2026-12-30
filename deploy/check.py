@@ -37,8 +37,8 @@ def check(root, model, workspace):
             if isinstance(got, str):
                 problems.append(f"{n}: {got[:300]}")
     for month, want in expected.items():
-        lines, centres = by("'Line'[line]", [f"[{a}]" for a in AMOUNTS], month), by("Centre[centre]", ["[Profit: Actual]", "[Profit: Budget]", "[Profit: Actual YTD]"], month)
-        checks, steps = by("'Check'[check_sort]", ["[Check effect]"], month), by("Step[step]", ["[Step value]"], month)
+        lines, centres = by("'Line'[line]", [f"[{a}]" for a in AMOUNTS], month), by("'Centre'[centre]", ["[Profit: Actual]", "[Profit: Budget]", "[Profit: Actual YTD]"], month)
+        checks, steps = by("'Check'[check_sort]", ["[Check effect]"], month), by("'Step'[step]", ["[Step value]"], month)
         for line, values in want["lines"].items():
             for i, a in enumerate(AMOUNTS):
                 same(f"{month} {line} {a}", lines.get(line, [None] * 9)[i], values[a])
@@ -52,6 +52,6 @@ def check(root, model, workspace):
         one = by("'Month'[month]", ["[Corrected profit]", "[Comments missing]", "[Comments needed]", "[Head office costs on a shop]"], month).get(month, [None] * 4)
         for i, v in enumerate((want["corrected"], len(want["found"]["unexplained"]), len(want["found"]["large"]), want["found"]["on shops"])):
             same(f"{month} single {i}", one[i], v)
-    print("\n".join(problems[:40]))
+    print("\n".join(problems[:25]))
     print(len(M), "measures,", done, "figures checked,", len(problems), "problems")
     return problems

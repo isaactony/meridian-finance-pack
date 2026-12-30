@@ -8,7 +8,6 @@ from model.build import LINKS, SORT, TABLES, model
 from model.measures import M
 
 NO_TEXT = {n: re.sub(r'"[^"]*"', '""', m["dax"]) for n, m in M.items()}
-RESERVED = {"Month", "Line", "Check"}                                        # MONTH is a DAX function, and the other two are quoted to be safe
 
 
 @pytest.mark.parametrize("name", M)
@@ -23,8 +22,10 @@ def test_names_exist(name):
 
 @pytest.mark.parametrize("name", M)
 def test_table_names_are_quoted(name):
-    for t in RESERVED:
-        assert not re.search(rf"(?<!')\b{t}\s*\[", NO_TEXT[name])
+    """DAX takes some plain names for its own words, and says so only once the model is published."""
+    dax = re.sub(r"'[^']*'", "", NO_TEXT[name])
+    for t in TABLES:
+        assert not re.search(rf"\b{t}\s*(\[|,|\))", re.sub(r"\[[^\]]*\]", "[]", dax)), t
 
 
 @pytest.mark.parametrize("name", M)
