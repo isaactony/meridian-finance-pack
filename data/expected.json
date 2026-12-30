@@ -1,0 +1,1178 @@
+{
+ "October 2025": {
+  "lines": {
+   "Gross sales": {
+    "Actual": 868730.09,
+    "Budget": 914466.7999999999,
+    "Last year": 823012.6599999999,
+    "Actual YTD": 6069689.42,
+    "Budget YTD": 6314484.380000001,
+    "Last year YTD": 5342840.0,
+    "Outlook": 12010607.280000001,
+    "Budget year": 12316889.05,
+    "Last full year": 10483755.030000001
+   },
+   "Discounts": {
+    "Actual": -50692.03,
+    "Budget": -40766.8,
+    "Last year": -36689.79,
+    "Actual YTD": -325832.58999999997,
+    "Budget YTD": -296184.38,
+    "Last year YTD": -250369.7,
+    "Outlook": -873988.5000000001,
+    "Budget year": -800380.4300000002,
+    "Last full year": -682256.02
+   },
+   "Refunds": {
+    "Actual": -32918.909999999996,
+    "Budget": -36585.73,
+    "Last year": -32926.88,
+    "Actual YTD": -289916.19999999995,
+    "Budget YTD": -248827.06999999998,
+    "Last year YTD": -209906.81999999998,
+    "Outlook": -622872.33,
+    "Budget year": -506557.57999999996,
+    "Last full year": -430679.89
+   },
+   "Net sales": {
+    "Actual": 785119.15,
+    "Budget": 837114.2699999999,
+    "Last year": 753395.99,
+    "Actual YTD": 5453940.630000001,
+    "Budget YTD": 5769472.930000001,
+    "Last year YTD": 4882563.48,
+    "Outlook": 10513746.45,
+    "Budget year": 11009951.040000001,
+    "Last full year": 9370819.120000001
+   },
+   "Cost of goods sold": {
+    "Actual": -520951.57,
+    "Budget": -545600.7899999999,
+    "Last year": -491036.26,
+    "Actual YTD": -3627722.06,
+    "Budget YTD": -3786917.8099999996,
+    "Last year YTD": -3203811.68,
+    "Outlook": -7162111.109999999,
+    "Budget year": -7372658.869999999,
+    "Last full year": -6274582.14
+   },
+   "Returned goods restocked": {
+    "Actual": 15409.25,
+    "Budget": 14117.36,
+    "Last year": 12705.5,
+    "Actual YTD": 151616.63999999998,
+    "Budget YTD": 136675.63,
+    "Last year YTD": 114813.98000000001,
+    "Outlook": 322049.6,
+    "Budget year": 288810.3,
+    "Last full year": 245163.71999999997
+   },
+   "Gross profit": {
+    "Actual": 279576.82999999996,
+    "Budget": 305630.84,
+    "Last year": 275065.23000000004,
+    "Actual YTD": 1977835.21,
+    "Budget YTD": 2119230.75,
+    "Last year YTD": 1793565.78,
+    "Outlook": 3673684.94,
+    "Budget year": 3926102.47,
+    "Last full year": 3341400.7
+   },
+   "Gross margin": {
+    "Actual": 0.35609477873517664,
+    "Budget": 0.36510050175109315,
+    "Last year": 0.36510046994011747,
+    "Actual YTD": 0.362643333358031,
+    "Budget YTD": 0.3673179120020587,
+    "Last year YTD": 0.3673410058766916,
+    "Outlook": 0.3494173040476927,
+    "Budget year": 0.35659581552507974,
+    "Last full year": 0.35657509308535235
+   },
+   "Store wages": {
+    "Actual": -81118.39,
+    "Budget": -81276.01000000001,
+    "Last year": -77816.98000000001,
+    "Actual YTD": -565336.8999999999,
+    "Budget YTD": -568932.0700000001,
+    "Last year YTD": -545798.5800000001,
+    "Outlook": -996507.75,
+    "Budget year": -1000507.6400000001,
+    "Last full year": -962654.28
+   },
+   "Rent and business rates": {
+    "Actual": -60720.0,
+    "Budget": -60720.0,
+    "Last year": -60720.0,
+    "Actual YTD": -425040.0,
+    "Budget YTD": -425040.0,
+    "Last year YTD": -425040.0,
+    "Outlook": -728640.0,
+    "Budget year": -728640.0,
+    "Last full year": -728640.0
+   },
+   "Energy": {
+    "Actual": -10828.779999999999,
+    "Budget": -11392.51,
+    "Last year": -10898.94,
+    "Actual YTD": -61254.130000000005,
+    "Budget YTD": -64367.68000000001,
+    "Last year YTD": -61338.81,
+    "Outlook": -137014.27,
+    "Budget year": -140127.82,
+    "Last full year": -133774.24
+   },
+   "Card fees": {
+    "Actual": -11043.49,
+    "Budget": -11794.95,
+    "Last year": -10615.369999999999,
+    "Actual YTD": -77542.01000000001,
+    "Budget YTD": -81247.05,
+    "Last year YTD": -68748.38,
+    "Outlook": -150344.3,
+    "Budget year": -155472.87,
+    "Last full year": -132320.29
+   },
+   "Delivery": {
+    "Actual": -21265.53,
+    "Budget": -23417.4,
+    "Last year": -18388.82,
+    "Actual YTD": -135736.47,
+    "Budget YTD": -142848.0,
+    "Last year YTD": -114776.01999999997,
+    "Outlook": -266816.68000000005,
+    "Budget year": -278537.95999999996,
+    "Last full year": -225549.59999999998
+   },
+   "Profit after store costs": {
+    "Actual": 94600.64000000003,
+    "Budget": 117029.97000000003,
+    "Last year": 96625.12,
+    "Actual YTD": 712925.7,
+    "Budget YTD": 836795.9500000002,
+    "Last year YTD": 577863.9899999999,
+    "Outlook": 1394361.9399999995,
+    "Budget year": 1622816.18,
+    "Last full year": 1158462.2900000003
+   },
+   "Head office salaries": {
+    "Actual": -33330.79,
+    "Budget": -36432.0,
+    "Last year": -35218.13,
+    "Actual YTD": -245642.05000000002,
+    "Budget YTD": -255024.0,
+    "Last year YTD": -246497.22999999998,
+    "Outlook": -411928.0,
+    "Budget year": -437184.0,
+    "Last full year": -422560.43000000005
+   },
+   "Marketing": {
+    "Actual": -17047.75,
+    "Budget": -17280.0,
+    "Last year": -15982.17,
+    "Actual YTD": -92660.12,
+    "Budget YTD": -93960.0,
+    "Last year YTD": -87230.86,
+    "Outlook": -193100.12,
+    "Budget year": -194400.0,
+    "Last full year": -176189.77
+   },
+   "IT and software": {
+    "Actual": -7491.81,
+    "Budget": -7500.0,
+    "Last year": -7018.38,
+    "Actual YTD": -52022.439999999995,
+    "Budget YTD": -52500.0,
+    "Last year YTD": -49181.7,
+    "Outlook": -89522.44,
+    "Budget year": -90000.0,
+    "Last full year": -83933.34
+   },
+   "Professional fees and insurance": {
+    "Actual": -7130.0,
+    "Budget": -2950.0,
+    "Last year": -2800.0,
+    "Actual YTD": -40754.08,
+    "Budget YTD": -37050.0,
+    "Last year YTD": -36014.66,
+    "Outlook": -71904.08,
+    "Budget year": -68200.0,
+    "Last full year": -66162.87
+   },
+   "Operating profit before depreciation": {
+    "Actual": 29600.28999999995,
+    "Budget": 52867.97000000003,
+    "Last year": 35606.44,
+    "Actual YTD": 281847.01,
+    "Budget YTD": 398261.95000000007,
+    "Last year YTD": 158939.53999999992,
+    "Outlook": 627907.3000000003,
+    "Budget year": 833032.18,
+    "Last full year": 409615.87999999966
+   },
+   "Depreciation": {
+    "Actual": -9760.0,
+    "Budget": -9760.0,
+    "Last year": -9760.0,
+    "Actual YTD": -68320.0,
+    "Budget YTD": -68320.0,
+    "Last year YTD": -68320.0,
+    "Outlook": -117120.0,
+    "Budget year": -117120.0,
+    "Last full year": -117120.0
+   },
+   "Interest": {
+    "Actual": -4350.0,
+    "Budget": -4350.0,
+    "Last year": -4700.0,
+    "Actual YTD": -30450.0,
+    "Budget YTD": -30450.0,
+    "Last year YTD": -32900.0,
+    "Outlook": -52200.0,
+    "Budget year": -52200.0,
+    "Last full year": -56400.0
+   },
+   "Profit before tax": {
+    "Actual": 15490.28999999995,
+    "Budget": 38757.969999999914,
+    "Last year": 21146.44000000006,
+    "Actual YTD": 183077.01000000024,
+    "Budget YTD": 299491.94999999995,
+    "Last year YTD": 57719.54000000004,
+    "Outlook": 458587.2999999997,
+    "Budget year": 663712.1800000003,
+    "Last full year": 236095.8799999999
+   },
+   "Profit as share of net sales": {
+    "Actual": 0.019729858837349654,
+    "Budget": 0.04629949743898156,
+    "Last year": 0.02806816107423144,
+    "Actual YTD": 0.03356784065322695,
+    "Budget YTD": 0.05190975911208581,
+    "Last year YTD": 0.011821564683476482,
+    "Outlook": 0.04361787705085847,
+    "Budget year": 0.06028293655336729,
+    "Last full year": 0.025194796418181196
+   }
+  },
+  "centres": {
+   "Leeds": {
+    "Actual": 4555.459999999999,
+    "Budget": 2006.219999999997,
+    "Actual YTD": 14933.029999999984
+   },
+   "Manchester": {
+    "Actual": -261.2699999999996,
+    "Budget": 144.71999999999957,
+    "Actual YTD": 3379.4900000000052
+   },
+   "Newcastle": {
+    "Actual": 174.42999999999904,
+    "Budget": -230.520000000001,
+    "Actual YTD": 5309.5899999999965
+   },
+   "York": {
+    "Actual": -2576.5299999999984,
+    "Budget": 6.600000000003092,
+    "Actual YTD": -9089.580000000002
+   },
+   "Brighton": {
+    "Actual": -7089.950000000003,
+    "Budget": -1400.3100000000004,
+    "Actual YTD": -30634.449999999957
+   },
+   "Southampton": {
+    "Actual": 4936.120000000001,
+    "Budget": 3383.4399999999987,
+    "Actual YTD": 15142.590000000026
+   },
+   "Portsmouth": {
+    "Actual": 3093.130000000001,
+    "Budget": 261.01999999999794,
+    "Actual YTD": 32185.36
+   },
+   "Norwich": {
+    "Actual": -1412.6099999999997,
+    "Budget": 3551.369999999999,
+    "Actual YTD": 396.14000000002125
+   },
+   "Cambridge": {
+    "Actual": 1245.8900000000042,
+    "Budget": 2354.0199999999995,
+    "Actual YTD": 20548.529999999977
+   },
+   "Colchester": {
+    "Actual": 2161.8199999999997,
+    "Budget": 2840.069999999999,
+    "Actual YTD": 14018.650000000009
+   },
+   "Bristol": {
+    "Actual": 2735.0599999999986,
+    "Budget": 8178.9800000000005,
+    "Actual YTD": 33170.340000000026
+   },
+   "Exeter": {
+    "Actual": 3874.57,
+    "Budget": 3896.969999999999,
+    "Actual YTD": 41616.44000000001
+   },
+   "Birmingham": {
+    "Actual": -2507.5599999999995,
+    "Budget": -1504.2900000000009,
+    "Actual YTD": 3294.010000000002
+   },
+   "Leicester": {
+    "Actual": -469.88999999999993,
+    "Budget": -854.4999999999993,
+    "Actual YTD": 9655.140000000014
+   },
+   "Coventry": {
+    "Actual": 1386.2999999999981,
+    "Budget": 1989.5100000000014,
+    "Actual YTD": 23265.289999999964
+   },
+   "Online": {
+    "Actual": 74995.66999999998,
+    "Budget": 82646.67000000001,
+    "Actual YTD": 467415.13000000006
+   },
+   "Merchandising": {
+    "Actual": -8041.52,
+    "Budget": -11178.0,
+    "Actual YTD": -68709.01
+   },
+   "Marketing": {
+    "Actual": -24230.6,
+    "Budget": -24421.5,
+    "Actual YTD": -142769.79
+   },
+   "Technology": {
+    "Actual": -16007.630000000001,
+    "Budget": -15987.0,
+    "Actual YTD": -111479.29999999999
+   },
+   "Finance and HR": {
+    "Actual": -21070.6,
+    "Budget": -16925.5,
+    "Actual YTD": -138570.59
+   }
+  },
+  "checks": {
+   "1": 0.0,
+   "2": 0,
+   "3": 0.0,
+   "4": 0.0,
+   "5": -0.0,
+   "6": 0,
+   "7": -21.220000000000482,
+   "8": 0
+  },
+  "found": {
+   "large": [
+    "Gross sales",
+    "Discounts"
+   ],
+   "unexplained": [],
+   "on shops": 0.0
+  },
+  "steps": {
+   "Budget": 38757.969999999914,
+   "Sales volume": -18448.693520887897,
+   "Discounts": -9925.229999999996,
+   "Refunds": 4958.710000000006,
+   "Product cost": -2638.7964791121776,
+   "Store costs": 3624.680000000015,
+   "Head office": -838.3499999999149,
+   "Actual": 15490.28999999995
+  },
+  "corrected": 15469.069999999949
+ },
+ "November 2025": {
+  "lines": {
+   "Gross sales": {
+    "Actual": 2158976.4400000004,
+    "Budget": 1989483.42,
+    "Last year": 1701415.6099999999,
+    "Actual YTD": 8228665.86,
+    "Budget YTD": 8303967.8,
+    "Last year YTD": 7044255.61,
+    "Outlook": 12205482.39,
+    "Budget year": 12316889.05,
+    "Last full year": 10483755.030000001
+   },
+   "Discounts": {
+    "Actual": -569889.5700000001,
+    "Budget": -309883.42,
+    "Last year": -265013.75,
+    "Actual YTD": -895722.16,
+    "Budget YTD": -606067.8,
+    "Last year YTD": -515383.45000000007,
+    "Outlook": -1120702.6800000002,
+    "Budget year": -800380.4300000002,
+    "Last full year": -682256.02
+   },
+   "Refunds": {
+    "Actual": -43554.56,
+    "Budget": -45795.509999999995,
+    "Last year": -39164.54,
+    "Actual YTD": -333470.76,
+    "Budget YTD": -294622.57999999996,
+    "Last year YTD": -249071.36,
+    "Outlook": -556856.61,
+    "Budget year": -506557.57999999996,
+    "Last full year": -430679.89
+   },
+   "Net sales": {
+    "Actual": 1545532.31,
+    "Budget": 1633804.49,
+    "Last year": 1397237.3199999998,
+    "Actual YTD": 6999472.9399999995,
+    "Budget YTD": 7403277.42,
+    "Last year YTD": 6279800.8,
+    "Outlook": 10527923.100000001,
+    "Budget year": 11009951.040000001,
+    "Last full year": 9370819.120000001
+   },
+   "Cost of goods sold": {
+    "Actual": -1299528.81,
+    "Budget": -1188762.27,
+    "Last year": -1016635.1200000001,
+    "Actual YTD": -4927250.87,
+    "Budget YTD": -4975680.08,
+    "Last year YTD": -4220446.8,
+    "Outlook": -7293264.500000001,
+    "Budget year": -7372658.869999999,
+    "Last full year": -6274582.14
+   },
+   "Returned goods restocked": {
+    "Actual": 20494.53,
+    "Budget": 21425.87,
+    "Last year": 18323.5,
+    "Actual YTD": 172111.16999999998,
+    "Budget YTD": 158101.5,
+    "Last year YTD": 133137.47999999998,
+    "Outlook": 286153.25,
+    "Budget year": 288810.3,
+    "Last full year": 245163.71999999997
+   },
+   "Gross profit": {
+    "Actual": 266498.03,
+    "Budget": 466468.08999999997,
+    "Last year": 398925.69999999995,
+    "Actual YTD": 2244333.24,
+    "Budget YTD": 2585698.84,
+    "Last year YTD": 2192491.48,
+    "Outlook": 3520811.85,
+    "Budget year": 3926102.47,
+    "Last full year": 3341400.7
+   },
+   "Gross margin": {
+    "Actual": 0.1724312253297377,
+    "Budget": 0.28551034891573834,
+    "Last year": 0.2855103383582683,
+    "Actual YTD": 0.320643176884687,
+    "Budget YTD": 0.34926407499126244,
+    "Last year YTD": 0.34913392157279893,
+    "Outlook": 0.33442606072986986,
+    "Budget year": 0.35659581552507974,
+    "Last full year": 0.35657509308535235
+   },
+   "Store wages": {
+    "Actual": -95524.37000000001,
+    "Budget": -95905.68,
+    "Last year": -92392.92,
+    "Actual YTD": -660861.27,
+    "Budget YTD": -664837.75,
+    "Last year YTD": -638191.5,
+    "Outlook": -996459.23,
+    "Budget year": -1000507.6400000001,
+    "Last full year": -962654.28
+   },
+   "Rent and business rates": {
+    "Actual": -60720.0,
+    "Budget": -60720.0,
+    "Last year": -60720.0,
+    "Actual YTD": -485760.0,
+    "Budget YTD": -485760.0,
+    "Last year YTD": -485760.0,
+    "Outlook": -728640.0,
+    "Budget year": -728640.0,
+    "Last full year": -728640.0
+   },
+   "Energy": {
+    "Actual": -23876.14,
+    "Budget": -14240.65,
+    "Last year": -13661.199999999999,
+    "Actual YTD": -85130.26999999999,
+    "Budget YTD": -78608.33000000002,
+    "Last year YTD": -75000.01,
+    "Outlook": -146649.75999999998,
+    "Budget year": -140127.82,
+    "Last full year": -133774.24
+   },
+   "Card fees": {
+    "Actual": -21452.67,
+    "Budget": -22674.600000000002,
+    "Last year": -19391.420000000002,
+    "Actual YTD": -98994.68000000001,
+    "Budget YTD": -103921.65,
+    "Last year YTD": -88139.8,
+    "Outlook": -149644.47999999998,
+    "Budget year": -155472.87,
+    "Last full year": -132320.29
+   },
+   "Delivery": {
+    "Actual": -51313.909999999996,
+    "Budget": -39537.4,
+    "Last year": -33010.63,
+    "Actual YTD": -187050.38,
+    "Budget YTD": -182385.4,
+    "Last year YTD": -147786.65,
+    "Outlook": -279695.04000000004,
+    "Budget year": -278537.95999999996,
+    "Last full year": -225549.59999999998
+   },
+   "Profit after store costs": {
+    "Actual": 13610.940000000031,
+    "Budget": 233389.76000000007,
+    "Last year": 179749.53000000003,
+    "Actual YTD": 726536.64,
+    "Budget YTD": 1070185.71,
+    "Last year YTD": 757613.52,
+    "Outlook": 1219723.3400000003,
+    "Budget year": 1622816.18,
+    "Last full year": 1158462.2900000003
+   },
+   "Head office salaries": {
+    "Actual": -33124.79,
+    "Budget": -36432.0,
+    "Last year": -35152.1,
+    "Actual YTD": -278766.84,
+    "Budget YTD": -291456.0,
+    "Last year YTD": -281649.32999999996,
+    "Outlook": -411795.6,
+    "Budget year": -437184.0,
+    "Last full year": -422560.43000000005
+   },
+   "Marketing": {
+    "Actual": -61230.42,
+    "Budget": -41040.0,
+    "Last year": -35046.75,
+    "Actual YTD": -153890.54,
+    "Budget YTD": -135000.0,
+    "Last year YTD": -122277.61,
+    "Outlook": -213290.54,
+    "Budget year": -194400.0,
+    "Last full year": -176189.77
+   },
+   "IT and software": {
+    "Actual": -26837.010000000002,
+    "Budget": -7500.0,
+    "Last year": -6875.03,
+    "Actual YTD": -78859.45,
+    "Budget YTD": -60000.0,
+    "Last year YTD": -56056.729999999996,
+    "Outlook": -108859.45,
+    "Budget year": -90000.0,
+    "Last full year": -83933.34
+   },
+   "Professional fees and insurance": {
+    "Actual": -2950.0,
+    "Budget": -2950.0,
+    "Last year": -2800.0,
+    "Actual YTD": -43704.08,
+    "Budget YTD": -40000.0,
+    "Last year YTD": -38814.66,
+    "Outlook": -71904.08,
+    "Budget year": -68200.0,
+    "Last full year": -66162.87
+   },
+   "Operating profit before depreciation": {
+    "Actual": -110531.27999999997,
+    "Budget": 145467.76000000018,
+    "Last year": 99875.64999999997,
+    "Actual YTD": 171315.7300000002,
+    "Budget YTD": 543729.7100000003,
+    "Last year YTD": 258815.18999999994,
+    "Outlook": 413873.66999999946,
+    "Budget year": 833032.18,
+    "Last full year": 409615.87999999966
+   },
+   "Depreciation": {
+    "Actual": -9760.0,
+    "Budget": -9760.0,
+    "Last year": -9760.0,
+    "Actual YTD": -78080.0,
+    "Budget YTD": -78080.0,
+    "Last year YTD": -78080.0,
+    "Outlook": -117120.0,
+    "Budget year": -117120.0,
+    "Last full year": -117120.0
+   },
+   "Interest": {
+    "Actual": -4350.0,
+    "Budget": -4350.0,
+    "Last year": -4700.0,
+    "Actual YTD": -34800.0,
+    "Budget YTD": -34800.0,
+    "Last year YTD": -37600.0,
+    "Outlook": -52200.0,
+    "Budget year": -52200.0,
+    "Last full year": -56400.0
+   },
+   "Profit before tax": {
+    "Actual": -124641.27999999997,
+    "Budget": 131357.7599999999,
+    "Last year": 85415.64999999997,
+    "Actual YTD": 58435.72999999975,
+    "Budget YTD": 430849.70999999996,
+    "Last year YTD": 143135.18999999994,
+    "Outlook": 244553.67000000016,
+    "Budget year": 663712.1800000003,
+    "Last full year": 236095.8799999999
+   },
+   "Profit as share of net sales": {
+    "Actual": -0.0806461820264372,
+    "Budget": 0.08039992594217922,
+    "Last year": 0.061131812597161356,
+    "Actual YTD": 0.008348590029694401,
+    "Budget YTD": 0.05819715857682934,
+    "Last year YTD": 0.02279295069359524,
+    "Outlook": 0.023229051701564966,
+    "Budget year": 0.06028293655336729,
+    "Last full year": 0.025194796418181196
+   }
+  },
+  "centres": {
+   "Leeds": {
+    "Actual": -7518.92,
+    "Budget": 735.3899999999994,
+    "Actual YTD": 7414.110000000001
+   },
+   "Manchester": {
+    "Actual": -4621.780000000001,
+    "Budget": -1267.3799999999956,
+    "Actual YTD": -1242.2900000000081
+   },
+   "Newcastle": {
+    "Actual": -1404.5899999999988,
+    "Budget": 4883.500000000001,
+    "Actual YTD": 3904.9999999999854
+   },
+   "York": {
+    "Actual": -3282.7000000000003,
+    "Budget": 8784.210000000003,
+    "Actual YTD": -12372.279999999984
+   },
+   "Brighton": {
+    "Actual": -8512.280000000002,
+    "Budget": 10638.09,
+    "Actual YTD": -39146.72999999995
+   },
+   "Southampton": {
+    "Actual": 1502.9699999999978,
+    "Budget": 9696.550000000001,
+    "Actual YTD": 16645.56000000002
+   },
+   "Portsmouth": {
+    "Actual": 196.34000000000106,
+    "Budget": 5871.119999999995,
+    "Actual YTD": 32381.699999999968
+   },
+   "Norwich": {
+    "Actual": -6125.819999999998,
+    "Budget": 6446.3099999999995,
+    "Actual YTD": -5729.679999999993
+   },
+   "Cambridge": {
+    "Actual": 4348.940000000005,
+    "Budget": 11978.920000000002,
+    "Actual YTD": 24897.47
+   },
+   "Colchester": {
+    "Actual": -492.02999999999975,
+    "Budget": 6681.409999999996,
+    "Actual YTD": 13526.620000000032
+   },
+   "Bristol": {
+    "Actual": -5819.779999999997,
+    "Budget": 16531.860000000008,
+    "Actual YTD": 27350.560000000027
+   },
+   "Exeter": {
+    "Actual": 7096.540000000001,
+    "Budget": 14013.57,
+    "Actual YTD": 48712.98000000001
+   },
+   "Birmingham": {
+    "Actual": 1378.8899999999971,
+    "Budget": 9508.659999999994,
+    "Actual YTD": 4672.900000000023
+   },
+   "Leicester": {
+    "Actual": -986.6299999999997,
+    "Budget": 4332.279999999997,
+    "Actual YTD": 8668.510000000024
+   },
+   "Coventry": {
+    "Actual": 1827.8100000000052,
+    "Budget": 8845.369999999999,
+    "Actual YTD": 25093.099999999984
+   },
+   "Online": {
+    "Actual": 26263.980000000025,
+    "Budget": 105949.90000000002,
+    "Actual YTD": 493679.11
+   },
+   "Merchandising": {
+    "Actual": -7923.37,
+    "Budget": -11178.0,
+    "Actual YTD": -76632.38
+   },
+   "Marketing": {
+    "Actual": -68361.4,
+    "Budget": -48181.5,
+    "Actual YTD": -211131.19
+   },
+   "Technology": {
+    "Actual": -35293.94,
+    "Budget": -15987.0,
+    "Actual YTD": -146773.24000000002
+   },
+   "Finance and HR": {
+    "Actual": -16913.510000000002,
+    "Budget": -16925.5,
+    "Actual YTD": -155484.1
+   }
+  },
+  "checks": {
+   "1": -5.820766091346741e-11,
+   "2": 0,
+   "3": 0.0,
+   "4": 0.0,
+   "5": 9600.0,
+   "6": 0,
+   "7": 4617.400000000001,
+   "8": 0
+  },
+  "found": {
+   "large": [
+    "Gross sales",
+    "Discounts",
+    "Cost of goods sold",
+    "Energy",
+    "Delivery",
+    "Marketing",
+    "IT and software"
+   ],
+   "unexplained": [],
+   "on shops": 0.0
+  },
+  "steps": {
+   "Budget": 131357.7599999999,
+   "Sales volume": 68217.02786111853,
+   "Discounts": -260006.15000000008,
+   "Refunds": 1309.609999999997,
+   "Product cost": -9490.547861118102,
+   "Store costs": -19808.76000000001,
+   "Head office": -36220.22000000022,
+   "Actual": -124641.27999999997
+  },
+  "corrected": -110423.88000000003
+ },
+ "December 2025": {
+  "lines": {
+   "Gross sales": {
+    "Actual": 1508742.9700000002,
+    "Budget": 1608707.4899999998,
+    "Last year": 1418632.57,
+    "Actual YTD": 9737408.83,
+    "Budget YTD": 9912675.290000001,
+    "Last year YTD": 8462888.18,
+    "Outlook": 11966730.64,
+    "Budget year": 12316889.05,
+    "Last full year": 10483755.030000001
+   },
+   "Discounts": {
+    "Actual": -86745.25,
+    "Budget": -80107.49,
+    "Last year": -70642.48999999999,
+    "Actual YTD": -982467.4099999999,
+    "Budget YTD": -686175.29,
+    "Last year YTD": -586025.94,
+    "Outlook": -1112464.9100000001,
+    "Budget year": -800380.4300000002,
+    "Last full year": -682256.02
+   },
+   "Refunds": {
+    "Actual": -91742.08,
+    "Budget": -97118.87,
+    "Last year": -85643.91,
+    "Actual YTD": -425212.83999999997,
+    "Budget YTD": -391741.45,
+    "Last year YTD": -334715.27,
+    "Outlook": -543548.56,
+    "Budget year": -506557.57999999996,
+    "Last full year": -430679.89
+   },
+   "Net sales": {
+    "Actual": 1330255.6400000001,
+    "Budget": 1431481.13,
+    "Last year": 1262346.17,
+    "Actual YTD": 8329728.58,
+    "Budget YTD": 8834758.549999999,
+    "Last year YTD": 7542146.970000001,
+    "Outlook": 10310717.17,
+    "Budget year": 11009951.040000001,
+    "Last full year": 9370819.120000001
+   },
+   "Cost of goods sold": {
+    "Actual": -909652.34,
+    "Budget": -954757.1900000001,
+    "Last year": -841948.9800000001,
+    "Actual YTD": -5836903.209999999,
+    "Budget YTD": -5930437.27,
+    "Last year YTD": -5062395.779999999,
+    "Outlook": -7173786.150000001,
+    "Budget year": -7372658.869999999,
+    "Last full year": -6274582.14
+   },
+   "Returned goods restocked": {
+    "Actual": 55804.95,
+    "Budget": 61988.66,
+    "Last year": 54664.46,
+    "Actual YTD": 227916.12,
+    "Budget YTD": 220090.15999999997,
+    "Last year YTD": 187801.94,
+    "Outlook": 291278.93,
+    "Budget year": 288810.3,
+    "Last full year": 245163.71999999997
+   },
+   "Gross profit": {
+    "Actual": 476408.25000000006,
+    "Budget": 538712.5999999999,
+    "Last year": 475061.6499999999,
+    "Actual YTD": 2720741.49,
+    "Budget YTD": 3124411.4400000004,
+    "Last year YTD": 2667553.13,
+    "Outlook": 3428209.95,
+    "Budget year": 3926102.47,
+    "Last full year": 3341400.7
+   },
+   "Gross margin": {
+    "Actual": 0.35813285482480645,
+    "Budget": 0.37633230973851534,
+    "Last year": 0.37633230986077293,
+    "Actual YTD": 0.32663026938628054,
+    "Budget YTD": 0.3536498957291822,
+    "Last year YTD": 0.35368617723979456,
+    "Outlook": 0.3324899610256694,
+    "Budget year": 0.35659581552507974,
+    "Last full year": 0.35657509308535235
+   },
+   "Store wages": {
+    "Actual": -100450.2,
+    "Budget": -100782.23000000001,
+    "Last year": -97181.28,
+    "Actual YTD": -761311.47,
+    "Budget YTD": -765619.9800000001,
+    "Last year YTD": -735372.78,
+    "Outlook": -997125.4299999999,
+    "Budget year": -1000507.6400000001,
+    "Last full year": -962654.28
+   },
+   "Rent and business rates": {
+    "Actual": -60720.0,
+    "Budget": -60720.0,
+    "Last year": -60720.0,
+    "Actual YTD": -546480.0,
+    "Budget YTD": -546480.0,
+    "Last year YTD": -546480.0,
+    "Outlook": -728640.0,
+    "Budget year": -728640.0,
+    "Last full year": -728640.0
+   },
+   "Energy": {
+    "Actual": -20271.96,
+    "Budget": -15949.52,
+    "Last year": -15224.23,
+    "Actual YTD": -105402.23000000001,
+    "Budget YTD": -94557.85,
+    "Last year YTD": -90224.23999999999,
+    "Outlook": -167030.19999999995,
+    "Budget year": -140127.82,
+    "Last full year": -133774.24
+   },
+   "Card fees": {
+    "Actual": -19267.370000000003,
+    "Budget": -20636.100000000002,
+    "Last year": -18197.850000000002,
+    "Actual YTD": -118262.04999999999,
+    "Budget YTD": -124557.75,
+    "Last year YTD": -106337.65,
+    "Outlook": -146602.91999999998,
+    "Budget year": -155472.87,
+    "Last full year": -132320.29
+   },
+   "Delivery": {
+    "Actual": -62574.3,
+    "Budget": -39103.4,
+    "Last year": -31395.739999999998,
+    "Actual YTD": -249624.68,
+    "Budget YTD": -221488.8,
+    "Last year YTD": -179182.38999999998,
+    "Outlook": -302482.2,
+    "Budget year": -278537.95999999996,
+    "Last full year": -225549.59999999998
+   },
+   "Profit after store costs": {
+    "Actual": 213124.42000000004,
+    "Budget": 301521.35,
+    "Last year": 252342.55,
+    "Actual YTD": 939661.0600000003,
+    "Budget YTD": 1371707.0599999998,
+    "Last year YTD": 1009956.07,
+    "Outlook": 1086329.2,
+    "Budget year": 1622816.18,
+    "Last full year": 1158462.2900000003
+   },
+   "Head office salaries": {
+    "Actual": -33149.380000000005,
+    "Budget": -36432.0,
+    "Last year": -35205.649999999994,
+    "Actual YTD": -311916.22,
+    "Budget YTD": -327888.0,
+    "Last year YTD": -316854.9799999999,
+    "Outlook": -411364.36000000004,
+    "Budget year": -437184.0,
+    "Last full year": -422560.43000000005
+   },
+   "Marketing": {
+    "Actual": -67463.27,
+    "Budget": -28080.0,
+    "Last year": -24556.32,
+    "Actual YTD": -221353.81,
+    "Budget YTD": -163080.0,
+    "Last year YTD": -146833.93,
+    "Outlook": -252673.81,
+    "Budget year": -194400.0,
+    "Last full year": -176189.77
+   },
+   "IT and software": {
+    "Actual": 2194.66,
+    "Budget": -7500.0,
+    "Last year": -7057.95,
+    "Actual YTD": -76664.79,
+    "Budget YTD": -67500.0,
+    "Last year YTD": -63114.67999999999,
+    "Outlook": -99164.79,
+    "Budget year": -90000.0,
+    "Last full year": -83933.34
+   },
+   "Professional fees and insurance": {
+    "Actual": -11731.32,
+    "Budget": -11150.0,
+    "Last year": -10980.64,
+    "Actual YTD": -55435.4,
+    "Budget YTD": -51150.0,
+    "Last year YTD": -49795.3,
+    "Outlook": -72485.4,
+    "Budget year": -68200.0,
+    "Last full year": -66162.87
+   },
+   "Operating profit before depreciation": {
+    "Actual": 102975.11000000004,
+    "Budget": 218359.34999999998,
+    "Last year": 174541.99,
+    "Actual YTD": 274290.8400000001,
+    "Budget YTD": 762089.0599999996,
+    "Last year YTD": 433357.1799999997,
+    "Outlook": 250640.84000000008,
+    "Budget year": 833032.18,
+    "Last full year": 409615.87999999966
+   },
+   "Depreciation": {
+    "Actual": -9760.0,
+    "Budget": -9760.0,
+    "Last year": -9760.0,
+    "Actual YTD": -87840.0,
+    "Budget YTD": -87840.0,
+    "Last year YTD": -87840.0,
+    "Outlook": -117120.0,
+    "Budget year": -117120.0,
+    "Last full year": -117120.0
+   },
+   "Interest": {
+    "Actual": -4350.0,
+    "Budget": -4350.0,
+    "Last year": -4700.0,
+    "Actual YTD": -39150.0,
+    "Budget YTD": -39150.0,
+    "Last year YTD": -42300.0,
+    "Outlook": -52200.0,
+    "Budget year": -52200.0,
+    "Last full year": -56400.0
+   },
+   "Profit before tax": {
+    "Actual": 88865.10999999999,
+    "Budget": 204249.34999999998,
+    "Last year": 160081.99,
+    "Actual YTD": 147300.84000000055,
+    "Budget YTD": 635099.06,
+    "Last year YTD": 303217.17999999993,
+    "Outlook": 81320.84000000032,
+    "Budget year": 663712.1800000003,
+    "Last full year": 236095.8799999999
+   },
+   "Profit as share of net sales": {
+    "Actual": 0.06680303193452349,
+    "Budget": 0.14268392766029686,
+    "Last year": 0.12681306744884407,
+    "Actual YTD": 0.01768375026692653,
+    "Budget YTD": 0.07188640825956699,
+    "Last year YTD": 0.04020303253252567,
+    "Outlook": 0.007887020724088034,
+    "Budget year": 0.06028293655336729,
+    "Last full year": 0.025194796418181196
+   }
+  },
+  "centres": {
+   "Leeds": {
+    "Actual": 5865.069999999998,
+    "Budget": 8884.18,
+    "Actual YTD": 13279.180000000022
+   },
+   "Manchester": {
+    "Actual": 13482.41,
+    "Budget": 12887.08,
+    "Actual YTD": 12240.120000000017
+   },
+   "Newcastle": {
+    "Actual": 3986.1000000000017,
+    "Budget": 4276.450000000002,
+    "Actual YTD": 7891.100000000006
+   },
+   "York": {
+    "Actual": -1319.4700000000007,
+    "Budget": 4743.330000000002,
+    "Actual YTD": -13691.749999999956
+   },
+   "Brighton": {
+    "Actual": -7782.509999999998,
+    "Budget": 5850.910000000002,
+    "Actual YTD": -46929.24000000002
+   },
+   "Southampton": {
+    "Actual": 2763.4900000000007,
+    "Budget": 4136.320000000001,
+    "Actual YTD": 19409.050000000017
+   },
+   "Portsmouth": {
+    "Actual": 8946.49,
+    "Budget": 10141.300000000001,
+    "Actual YTD": 41328.19
+   },
+   "Norwich": {
+    "Actual": -27.54000000000451,
+    "Budget": 8948.740000000002,
+    "Actual YTD": -5757.219999999972
+   },
+   "Cambridge": {
+    "Actual": 11157.080000000005,
+    "Budget": 12897.980000000001,
+    "Actual YTD": 36054.55
+   },
+   "Colchester": {
+    "Actual": 12892.090000000002,
+    "Budget": 13604.479999999998,
+    "Actual YTD": 26418.709999999985
+   },
+   "Bristol": {
+    "Actual": 8201.189999999997,
+    "Budget": 15343.010000000002,
+    "Actual YTD": 35551.75
+   },
+   "Exeter": {
+    "Actual": -4688.109999999997,
+    "Budget": 13222.290000000006,
+    "Actual YTD": 44024.87000000002
+   },
+   "Birmingham": {
+    "Actual": 2969.8400000000006,
+    "Budget": 7071.62,
+    "Actual YTD": 7642.740000000027
+   },
+   "Leicester": {
+    "Actual": 10210.310000000001,
+    "Budget": 13388.380000000001,
+    "Actual YTD": 18878.819999999978
+   },
+   "Coventry": {
+    "Actual": 5770.9400000000005,
+    "Budget": 5479.690000000003,
+    "Actual YTD": 30864.03999999997
+   },
+   "Online": {
+    "Actual": 112437.04000000001,
+    "Budget": 150885.59,
+    "Actual YTD": 606116.15
+   },
+   "Merchandising": {
+    "Actual": -7948.85,
+    "Budget": -11178.0,
+    "Actual YTD": -84581.23000000001
+   },
+   "Marketing": {
+    "Actual": -56114.56,
+    "Budget": -35221.5,
+    "Actual YTD": -267245.75
+   },
+   "Technology": {
+    "Actual": -6216.67,
+    "Budget": -15987.0,
+    "Actual YTD": -152989.91
+   },
+   "Finance and HR": {
+    "Actual": -25719.23,
+    "Budget": -25125.5,
+    "Actual YTD": -181203.33000000002
+   }
+  },
+  "checks": {
+   "1": 2602.939999999944,
+   "2": 0,
+   "3": -4180.0,
+   "4": -990.74,
+   "5": 14440.22,
+   "6": 0,
+   "7": 12790.300000000001,
+   "8": 0
+  },
+  "found": {
+   "large": [
+    "Gross sales",
+    "Discounts",
+    "Refunds",
+    "Returned goods restocked",
+    "Delivery",
+    "Marketing",
+    "IT and software"
+   ],
+   "unexplained": [
+    "Returned goods restocked"
+   ],
+   "on shops": -18500.0
+  },
+  "steps": {
+   "Budget": 204249.34999999998,
+   "Sales volume": -40636.24260452451,
+   "Discounts": -6637.759999999995,
+   "Refunds": -806.9200000000128,
+   "Product cost": -14223.427395474864,
+   "Store costs": -26092.579999999987,
+   "Head office": -26987.310000000638,
+   "Actual": 88865.10999999999
+  },
+  "corrected": 113527.82999999993
+ }
+}
