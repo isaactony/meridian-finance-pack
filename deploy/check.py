@@ -49,8 +49,8 @@ def check(root, model, workspace):
             same(f"{month} check {n}", checks.get(int(n), [0.0])[0], v)
         for n, v in want["steps"].items():
             same(f"{month} step {n}", steps.get(n, [None])[0], v)
-        one = by("'Month'[month]", ["[Corrected profit]", "[Comments missing]", "[Comments needed]", "[Head office costs on a shop]"], month).get(month, [None] * 4)
-        for i, v in enumerate((want["corrected"], len(want["found"]["unexplained"]), len(want["found"]["large"]), want["found"]["on shops"])):
+        one = by("'Month'[month]", ["[Corrected profit]", "[Comments missing]", "[Comments needed]", "[Head office costs on a shop]", "[Profit at closing]"], month).get(month, [None] * 5)
+        for i, v in enumerate((want["corrected"], len(want["found"]["unexplained"]), len(want["found"]["large"]), want["found"]["on shops"], want["closing"])):
             same(f"{month} single {i}", one[i], v)
     print("\n".join(problems[:25]))
     print(len(M), "measures,", done, "figures checked,", len(problems), "problems")

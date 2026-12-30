@@ -243,7 +243,7 @@ def entries():
     p.add("back", "actionButton", (28, 8, 90, 32), objects={"icon": [{"properties": {"shapeType": lit("back"), "lineColor": colour(INK)}, "selector": {"id": "default"}}], "fill": [{"properties": {"show": lit(False)}}], "outline": [{"properties": {"show": lit(False)}}]},
           container={**frame(alt="Back to the page you came from"), "visualLink": [{"properties": {"show": lit(True), "type": lit("Back")}}]})
     p.add("headline", "shape", (28, 48, 1224, 60), objects=NOTHING, container=frame("Headline 7", "Belongs to is the month that a cost is for. It differs from the month of the pack when an invoice came late.", "Headline 7", size=16))
-    p.table("entries", (28, 118, 1224, 770), [("Ledger.posted_on", "Posted on", 90), ("Ledger.created_on", "Typed in on", 90), ("Ledger.service_month", "Belongs to", 90), ("Centre.centre", "Cost centre", 110), ("Account.account_name", "Account", 170), ("Ledger.description", "Description", 280),
+    p.table("entries", (28, 118, 1224, 770), [("Ledger.posted_on", "Posted on", 90), ("Ledger.created_on", "Typed in on", 90), ("Ledger.service_month", "Belongs to", 90), ("Centre.centre", "Cost centre", 110), ("Account.account_name", "Account", 170), ("Ledger.description", "Description", 318),
                                               ("Ledger.supplier", "Supplier", 140), ("Ledger.invoice_no", "Invoice", 100), ("Entry amount", "Amount, £", 110)], None, None, "Ledger entries behind the chosen figure", sort=("Ledger.posted_on", "Ascending"))
     return p
 

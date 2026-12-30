@@ -20,7 +20,11 @@ The ledger, the model, the report and the deployment are written as code.
 
 ![Profit and loss](images/profitandloss.png)
 
+![Comments and where the differences come from](images/comments.png)
+
 ![Shops and days in November 2025](images/november.png)
+
+![Outlook](images/outlook.png)
 
 ![Checks](images/checks.png)
 
@@ -30,6 +34,7 @@ Pages have the shape of A4 paper, so the PDF export prints one page on each shee
 
 - Income is positive and cost is negative. A positive difference is always good for profit.
 - The financial year runs from April to March. Books close on the fifth working day of the next month.
+- The amounts of a month are kept as they were at closing. When the ledger changes later, the summary of that month says what the pack showed at the time.
 - A line needs a comment when it is at least £5k and 5 percent away from budget.
 - The outlook is the closed months plus the latest forecast. Forecasts are made after June, September and December, and use only what was known then.
 - A subtotal is a list of accounts in the table `line_account`. It needs no DAX of its own.

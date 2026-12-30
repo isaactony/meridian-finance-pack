@@ -273,8 +273,14 @@ VAR reason = LOWER ( MAXX ( worst, 'Step'[step] ) )
 RETURN
     MAX ( 'Month'[month] ) & " made " & {RESULT("[Profit: Actual]")} & " before tax, " & {K("[Profit: Actual] - [Profit: Budget]")}
         & IF ( [Profit: Actual] < [Profit: Budget], " below budget. The largest reason was ", " above budget. The weakest point was " ) & reason""")
+add("Checks", "Profit at closing", "SUM ( 'Locked'[amount] )", POUNDS)
 add("Sentences", "Headline 1 note", f"""
-"With the open mistakes put right the month would show " & {RESULT("[Corrected profit]")} & ". The full year is heading for " & {RESULT("[Profit: Outlook]")} & " against a budget of " & {K("[Profit: Budget year]")} & "." """)
+VAR closing = [Profit at closing]
+VAR changed = NOT ISBLANK ( closing ) && ABS ( closing - [Profit: Actual] ) > 1
+RETURN
+    IF ( [Checks failed] > 0, "With the open mistakes put right the month would show " & {RESULT("[Corrected profit]")} & ". " )
+        & IF ( changed, "When the month was closed the pack showed " & IF ( closing < 0, "a loss of ", "a profit of " ) & {W("closing")} & ", and it has been changed since. " )
+        & "The full year is heading for " & {RESULT("[Profit: Outlook]")} & " against a budget of " & {K("[Profit: Budget year]")} & "." """)
 add("Sentences", "Headline 2", f"""
 "Net sales were " & {K("[Net sales: Actual]")} & " and " & FORMAT ( [Margin: Actual], "0.0%" ) & " of that was left after the cost of goods, against " & FORMAT ( [Margin: Budget], "0.0%" ) & " in the budget" """)
 add("Sentences", "Headline 3", """
@@ -294,9 +300,14 @@ RETURN
     "The year is heading for " & {RESULT("[Profit: Outlook]")} & " against a budget of " & {K("[Profit: Budget year]")} & ". The months to come should bring " & {RESULT("toCome")}""")
 add("Sentences", "Headline 6", f"""
 VAR n = [Checks failed]
+VAR result = IF ( [Profit: Actual] < 0, "a loss of ", "a profit of " ) & {W("[Profit: Actual]")}
 RETURN
-    n & " of " & COUNTROWS ( ALL ( 'Check' ) ) & " checks need attention. Putting them right would turn " & IF ( [Profit: Actual] < 0, "a loss of ", "a profit of " ) & {W("[Profit: Actual]")}
-        & " into " & IF ( [Corrected profit] < 0, "a loss of ", "a profit of " ) & {W("[Corrected profit]")}""")
+    IF (
+        n = 0,
+        "All checks are fine, and the month stands at " & result,
+        n & " of " & COUNTROWS ( ALL ( 'Check' ) ) & " checks need attention. Putting them right would turn " & result
+            & " into " & IF ( [Corrected profit] < 0, "a loss of ", "a profit of " ) & {W("[Corrected profit]")}
+    )""")
 add("Sentences", "Headline 7", """
 VAR what = SELECTEDVALUE ( 'Line'[line], "All lines" )
 VAR where_ = SELECTEDVALUE ( 'Centre'[centre], "all cost centres" )

@@ -105,6 +105,7 @@ for x in PACK:
     steps[6] = steps[7] - sum(steps[:6])
     out["steps"] = dict(zip(STEPS, steps))
     out["corrected"] = ab["Profit before tax"] + sum(out["checks"].values())
+    out["closing"] = round(float(locked[locked.period == x].amount.sum()), 2)
     expected[x.strftime("%B %Y")] = out
 (OUT / "expected.json").write_text(json.dumps(expected, indent=1, default=float, ensure_ascii=False))
 for k, v in expected.items():
