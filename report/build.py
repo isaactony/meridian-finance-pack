@@ -219,8 +219,8 @@ def shops():
 def outlook():
     p = Page("outlook", "Outlook")
     p.top("Headline 5", "Closed months are actual. The forecast is made again after June, September and December, from what is known at that time.")
-    p.deneb("year", (28, 124, 1224, 420), YEAR, specs.year(), "Profit before tax by month", "Orange is a loss, light is forecast, and the line is the budget", "Profit before tax for each month of the year with the budget")
-    p.table("versions", (28, 560, 1224, 220), [("Version.version", "Version", 260), ("Version.known_to", "Last closed month", 170), ("Version net sales", "Net sales, £k", 170), ("Version gross profit", "Gross profit, £k", 170), ("Version profit", "Profit before tax, £k", 190), ("Version change", "Change from the one before", 200)],
+    p.deneb("year", (28, 124, 1224, 470), YEAR, specs.year(), "Profit before tax by month", "Orange is a loss, light is forecast, and the line is the budget", "Profit before tax for each month of the year with the budget")
+    p.table("versions", (28, 620, 1224, 220), [("Version.version", "Version", 260), ("Version.known_to", "Last closed month", 150), ("Version net sales", "Net sales, £k", 120), ("Version gross profit", "Gross profit, £k", 120), ("Version profit", "Profit before tax, £k", 150), ("Version change", "Change from the one before", 180)],
             "How the expected year has moved", "Every version covers April 2025 to March 2026", "Full year net sales, gross profit and profit in the budget and in each forecast", row=6)
     return p
 

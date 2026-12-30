@@ -66,7 +66,8 @@ def year(small=False):
         {"mark": {"type": "rule", "color": "#9aa7b1"}, "encoding": {"y": {"datum": 0, "type": "quantitative", **y}}},
         {"mark": {"type": "tick", "color": INK, "thickness": 2, "width": {"band": 1}}, "encoding": {"x": x, "y": q("budget", **y)}},
         {"mark": {"type": "text", "fontSize": 10 if small else 12, "fontWeight": 600, "dy": {"expr": "datum.v < 0 ? 10 : -8"}}, "encoding": {"x": x, "y": q("edge", **y), "text": {"field": "short"}, "color": when("datum.v < 0", HOT, INK)}}]
-    return chart(transform=calc(v="datum['Year month profit']", budget="datum['Year month budget']", closed="datum['Year month closed']") + calc(edge="datum.v < 0 ? datum.v : max(datum.v, datum.budget)", words=money("datum.v"), plan=money("datum.budget"),
+    return chart(transform=calc(v="datum['Year month profit']", budget="datum['Year month budget']", closed="datum['Year month closed']") + [{"joinaggregate": [{"op": "max", "field": "budget", "as": "tall"}]}] + calc(
+        edge="datum.v < 0 ? datum.v : datum.budget > datum.v && datum.budget - datum.v < datum.tall * 0.25 ? datum.budget : datum.v", words=money("datum.v"), plan=money("datum.budget"),
                                                                                                                                                  short="(datum.v < 0 ? '−' : '') + format(abs(datum.v) / 1000, '.0f')"), layer=layer)
 
 
@@ -96,7 +97,7 @@ def corrected():
     """Reported profit, then the effect of every mistake, then the profit with all of them put right."""
     x = o("place", axis=None, scale={"paddingInner": 0.3, "paddingOuter": 0.1})
     y = {"axis": None, "scale": {"nice": False}}
-    effects = [{"filter": "datum.effect != 0"}]
+    effects = [{"filter": "abs(datum.effect) >= 0.5"}]
     first = [{"filter": "datum.check_sort == 1"}] + calc(place="0", a="datum.reported", b="0", name="'Reported'", words=money("datum.reported"), kind="'whole'")
     last = [{"filter": "datum.check_sort == 1"}] + calc(place="99", a="datum.reported + datum.all", b="0", name="'Corrected'", words=money("datum.reported + datum.all"), kind="'whole'")
     middle = effects + calc(place="datum.check_sort", a="datum.reported + datum.run", b="datum.reported + datum.run - datum.effect", name="datum.check", words=money("datum.effect", True), kind="datum.effect < 0 ? 'less' : 'more'")
@@ -107,8 +108,8 @@ def corrected():
         layers += [
             {"transform": after, "mark": {"type": "bar"}, "encoding": {"x": x, "y": q("a", **y), "y2": {"field": "b"}, "color": colours, "tooltip": [{"field": "name", "title": "Step"}, {"field": "words", "title": "Amount"}]}},
             {"transform": after, "mark": {"type": "text", "dy": -8, "fontWeight": 600}, "encoding": {"x": x, "y": q("upper", **y), "text": {"field": "words"}, "color": when("datum.kind == 'less'", HOT, INK)}},
-            {"transform": after, "mark": {"type": "text", "baseline": "top", "dy": 8, "fontSize": 11, "color": MUTED}, "encoding": {"x": x, "y": q("bottom", **y), "text": {"field": "name"}}}]
+            {"transform": after, "mark": {"type": "text", "baseline": "middle", "fontSize": 11, "color": MUTED}, "encoding": {"x": x, "y": q("bottom", **y), "text": {"field": "name"}}}]
     return chart(transform=calc(effect="datum['Check effect']", reported="datum['Reported profit']") + [
-        {"window": [{"op": "sum", "field": "effect", "as": "run"}], "sort": [{"field": "check_sort"}]}, {"joinaggregate": [{"op": "sum", "field": "effect", "as": "all"}, {"op": "min", "field": "run", "as": "least"}]}] + calc(
-        bottom="min(0, datum.reported + datum.least, datum.reported + datum.all)"),
+        {"window": [{"op": "sum", "field": "effect", "as": "run"}], "sort": [{"field": "check_sort"}]}, {"joinaggregate": [{"op": "sum", "field": "effect", "as": "all"}, {"op": "min", "field": "run", "as": "least"}, {"op": "max", "field": "run", "as": "most"}]}] + calc(
+        low="min(0, datum.reported, datum.reported + datum.least)", high="max(0, datum.reported, datum.reported + datum.most)") + calc(bottom="datum.low - (datum.high - datum.low) * 0.06"),
         layer=[{"mark": {"type": "rule", "color": "#9aa7b1"}, "encoding": {"y": {"datum": 0, "type": "quantitative", **y}}}] + layers)

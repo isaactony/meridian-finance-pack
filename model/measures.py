@@ -210,8 +210,8 @@ RETURN
 # ---- one row for each cost centre
 for n in ("Actual", "Budget", "Actual YTD", "Budget YTD", "Last year"):
     add("Cost centres", f"Result: {n}", f"IF ( NOT ISBLANK ( [Profit: {n}] ), [Profit: {n}] )", THOUSANDS)
-add("Cost centres", "Result: difference", "[Profit: Actual] - [Profit: Budget]", "+#,0,;-#,0,;0")
-add("Cost centres", "Result: difference YTD", "[Profit: Actual YTD] - [Profit: Budget YTD]", "+#,0,;-#,0,;0")
+add("Cost centres", "Result: difference", "[Profit: Actual] - [Profit: Budget]", "#,0,;-#,0,;0")
+add("Cost centres", "Result: difference YTD", "[Profit: Actual YTD] - [Profit: Budget YTD]", "#,0,;-#,0,;0")
 add("Cost centres", "Shop sales", "[Net sales: Actual]", THOUSANDS)
 add("Cost centres", "Sales on budget", "DIVIDE ( [Net sales: Actual] - [Net sales: Budget], [Net sales: Budget] )", "+0.0%;-0.0%;0.0%")
 add("Cost centres", "Largest reason", f"""
@@ -258,7 +258,7 @@ for n, line in (("net sales", "Net sales"), ("gross profit", "Gross profit"), ("
 add("Outlook", "Version change", """
 VAR n = SELECTEDVALUE ( 'Version'[version_sort] )
 VAR lastVersion = CALCULATE ( [Version profit], REMOVEFILTERS ( 'Version' ), 'Version'[version_sort] = n - 1 )
-RETURN IF ( NOT ISBLANK ( [Version profit] ) && NOT ISBLANK ( lastVersion ), [Version profit] - lastVersion )""", "+#,0,;-#,0,;0")
+RETURN IF ( NOT ISBLANK ( [Version profit] ) && NOT ISBLANK ( lastVersion ), [Version profit] - lastVersion )""", "#,0,;-#,0,;0")
 
 # ---- entries behind a figure
 add("Entries", "Entry amount", "CALCULATE ( [Ledger amount], 'Account'[account] >= 4000 )", "#,0.00;(#,0.00)")
@@ -295,8 +295,8 @@ RETURN
 add("Sentences", "Headline 6", f"""
 VAR n = [Checks failed]
 RETURN
-    n & " of " & COUNTROWS ( ALL ( 'Check' ) ) & " checks need attention. Putting them right would change profit from " & {W("[Profit: Actual]")} & IF ( [Profit: Actual] < 0, " lost", "" )
-        & " to " & {W("[Corrected profit]")} & IF ( [Corrected profit] < 0, " lost", "" )""")
+    n & " of " & COUNTROWS ( ALL ( 'Check' ) ) & " checks need attention. Putting them right would turn " & IF ( [Profit: Actual] < 0, "a loss of ", "a profit of " ) & {W("[Profit: Actual]")}
+        & " into " & IF ( [Corrected profit] < 0, "a loss of ", "a profit of " ) & {W("[Corrected profit]")}""")
 add("Sentences", "Headline 7", """
 VAR what = SELECTEDVALUE ( 'Line'[line], "All lines" )
 VAR where_ = SELECTEDVALUE ( 'Centre'[centre], "all cost centres" )

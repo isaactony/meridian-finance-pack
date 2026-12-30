@@ -24,7 +24,7 @@ The ledger, the model, the report and the deployment are written as code.
 
 ![Checks](images/checks.png)
 
-Pages have the shape of A4 paper, so the PDF export prints one page on each sheet. `deploy/workbook.py` writes the same month as an Excel workbook with formulas for the subtotals.
+Pages have the shape of A4 paper, so the PDF export prints one page on each sheet. `deploy/workbook.py` writes the same month as an Excel workbook into the lakehouse. Its subtotals are formulas, and every one is compared with the model before the file is saved. The workbook is a copy of one month and has no live connection.
 
 ## Rules of the pack
 

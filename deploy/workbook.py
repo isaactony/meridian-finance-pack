@@ -1,5 +1,6 @@
 """Writes the pack of one month as an Excel workbook. Subtotals are formulas, and a column compares each one with the semantic model."""
 import io
+import re
 
 NUMBER, SHARE = '#,##0;(#,##0);"-"', "0.0%"
 AMOUNTS = ["Actual", "Budget", "Last year", "Actual YTD", "Budget YTD", "Last year YTD", "Outlook", "Budget year"]
@@ -69,6 +70,35 @@ def workbook(lines, line_accounts, comments, checks, month):
     return out.getvalue()
 
 
+def wrong_totals(data, lines):
+    """Works out every formula in the finished file and returns those that differ from the given amounts."""
+    from openpyxl import load_workbook
+    s, wrong = load_workbook(io.BytesIO(data))["Profit and loss"], []
+
+    def value(ref):
+        v = s[ref].value
+        return eval(re.sub(r"[A-Z]+\d+", lambda m: f"({value(m[0])!r})", v[1:])) if isinstance(v, str) else v             # noqa: S307  plus, minus and divide only
+    for r, (line, _, *amounts) in enumerate(lines, 5):
+        wrong += [(line, a) for column, a, v in zip("BCEFGIJK", AMOUNTS, amounts) if abs(value(f"{column}{r}") - float(v)) > 0.1]
+    return wrong
+
+
+def save(model, workspace, lakehouse, month):
+    """Writes the pack of one month to Files/packs in the lakehouse. Runs in a Fabric notebook."""
+    import notebookutils
+    lines, *rest = from_model(model, workspace, month)
+    data = workbook(lines, *rest, month)
+    wrong = wrong_totals(data, lines)
+    if wrong:
+        raise ValueError(f"Subtotals differ from the model: {wrong}")
+    name = f"Finance pack {month}.xlsx"
+    with open(f"/tmp/{name}", "wb") as f:
+        f.write(data)
+    target = f"abfss://{workspace}@onelake.dfs.fabric.microsoft.com/{lakehouse}/Files/packs/{name}"
+    notebookutils.fs.cp(f"file:/tmp/{name}", target)
+    return target, len(lines), [len(x) for x in rest[1:]]
+
+
 def from_model(model, workspace, month):
     """Asks the published model for everything the workbook needs."""
     import sempy.fabric as fabric
@@ -83,4 +113,4 @@ def from_model(model, workspace, month):
         accounts.setdefault(line, set()).add(account)
     comments = [(x[0], *x[2:]) for x in ask(f"""EVALUATE FILTER ( SUMMARIZECOLUMNS ( 'Line'[line], 'Line'[line_sort], {pick}, "d", [Difference], "c", [Comment], "w", [Written by] ), NOT ISBLANK ( [c] ) ) ORDER BY 'Line'[line_sort]""")]
     checks = [(x[0], *x[2:]) for x in ask(f"""EVALUATE SUMMARIZECOLUMNS ( 'Check'[check], 'Check'[check_sort], {pick}, "r", [Check result], "n", [Check note], "e", [Check effect] ) ORDER BY 'Check'[check_sort]""")]
-    return workbook(lines, accounts, comments, checks, month)
+    return lines, accounts, comments, checks

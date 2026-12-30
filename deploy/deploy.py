@@ -61,7 +61,7 @@ def download(ref):
     with tarfile.open(fileobj=io.BytesIO(r.content)) as t:
         t.extractall(folder, filter="data")
     root = next(Path(folder).iterdir())
-    for m in [m for m in sys.modules if m.split(".")[0] in ("model", "report")]:
+    for m in [m for m in sys.modules if m.split(".")[0] in ("model", "report", "deploy")]:
         del sys.modules[m]
     sys.path.insert(0, str(root))
     return root
@@ -94,4 +94,4 @@ def deploy(ref="main", data=True, report=True):
     if not report:
         return {"workspace": ws, "model": model}
     from report.build import definition as pages
-    return {"workspace": ws, "model": model, "report": ensure(client, f"{base}/reports", REPORT, pages(model))}
+    return {"workspace": ws, "lakehouse": lake, "model": model, "report": ensure(client, f"{base}/reports", REPORT, pages(model))}
