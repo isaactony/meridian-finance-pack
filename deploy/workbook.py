@@ -31,7 +31,7 @@ def workbook(lines, line_accounts, comments, checks, month):
         for i, v in enumerate(amounts):
             c = place[i]
             if kind == "detail":
-                s.cell(r, c, round(float(v or 0), 2))
+                s.cell(r, c, round(float(v), 2))
             elif kind == "total":
                 s.cell(r, c, "=" + "+".join(f"{letter(c)}{x}" for x in sorted(inside)))
             else:
@@ -57,7 +57,7 @@ def workbook(lines, line_accounts, comments, checks, month):
         t = book.create_sheet(name)
         t.append(heads)
         for x in rows:
-            t.append([None if v != v else v for v in x])
+            t.append(list(x))
         for c, w in enumerate(widths, 1):
             t.column_dimensions[letter(c)].width = w
             t.cell(1, c).font = bold
@@ -68,6 +68,12 @@ def workbook(lines, line_accounts, comments, checks, month):
     out = io.BytesIO()
     book.save(out)
     return out.getvalue()
+
+
+def plain(row):
+    """Empty cells of a query come back as NaN, NaT or NA. A workbook wants None."""
+    import pandas as pd
+    return tuple(None if pd.isna(v) else v for v in row)
 
 
 def wrong_totals(data, lines):
@@ -104,10 +110,10 @@ def from_model(model, workspace, month):
     import sempy.fabric as fabric
 
     def ask(body):
-        return [tuple(r) for r in fabric.evaluate_dax(model, body, workspace=workspace).itertuples(index=False)]
+        return [plain(r) for r in fabric.evaluate_dax(model, body, workspace=workspace).itertuples(index=False)]
     pick = f"TREATAS ( {{ \"{month}\" }}, 'Month'[month] )"
     values = ", ".join(f'"{a}", [{a}]' for a in AMOUNTS)
-    lines = [(x[0], x[1], *x[3:]) for x in ask(f"EVALUATE SUMMARIZECOLUMNS ( 'Line'[line], 'Line'[kind], 'Line'[line_sort], {pick}, {values} ) ORDER BY 'Line'[line_sort]")]
+    lines = [(x[0], x[1], *(v or 0 for v in x[3:])) for x in ask(f"EVALUATE SUMMARIZECOLUMNS ( 'Line'[line], 'Line'[kind], 'Line'[line_sort], {pick}, {values} ) ORDER BY 'Line'[line_sort]")]
     accounts = {}
     for line, account in ask("EVALUATE 'Line account'"):
         accounts.setdefault(line, set()).add(account)

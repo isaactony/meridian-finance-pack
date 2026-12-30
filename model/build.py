@@ -51,7 +51,7 @@ def table(name):
     for c, kind in columns.items():
         col = {"name": c, "dataType": kind, "sourceColumn": c, "summarizeBy": "none"}
         if kind == D:
-            col["formatString"] = "mmm yyyy" if c == "known_to" else "dd mmm yyyy"
+            col["formatString"] = "mmm yyyy" if c in ("known_to", "service_month") else "dd mmm yyyy"
         if (name, c) in SORT:
             col["sortByColumn"] = SORT[name, c]
         if c in HIDDEN or (name in ("Ledger", "Tills") and kind == N):

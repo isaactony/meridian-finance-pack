@@ -2,9 +2,10 @@
 import json
 from pathlib import Path
 
+import pandas as pd
 import pytest
 
-from deploy.workbook import AMOUNTS, workbook, wrong_totals
+from deploy.workbook import AMOUNTS, plain, workbook, wrong_totals
 from lines import LINES
 
 EXPECTED = json.loads((Path(__file__).parent.parent / "data" / "expected.json").read_text())
@@ -18,3 +19,7 @@ def test_formulas_agree(month):
     assert wrong_totals(data, lines) == []
     lines[3] = (*lines[3][:2], lines[3][2] + 5, *lines[3][3:])                                                       # and a wrong amount is noticed
     assert (lines[3][0], "Actual") in wrong_totals(data, lines)
+
+
+def test_empty_cells():
+    assert plain(("a", pd.NA, float("nan"), 0.0)) == ("a", None, None, 0.0)

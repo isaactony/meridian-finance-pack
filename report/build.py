@@ -190,7 +190,7 @@ def profit_and_loss():
     for x, w, text in ((262, 340, "This month"), (612, 340, "Year to date"), (962, 280, "Full year")):
         p.label(f"span{x}", (x, 120, w, 22), text)
     p.table("lines", (28, 144, 1224, 748), columns, None, None, "Profit and loss account with actual, budget, difference and last year for the month and the year to date, and the outlook for the full year", sort=("Line.line", "Ascending"),
-            row=4, image=(20, 132), backs="Back of line")
+            row=4, image=(20, 126), backs="Back of line")
     return p
 
 
@@ -240,7 +240,7 @@ def entries():
     filters = [{"name": n, "field": field(f), "type": "Categorical", "howCreated": "Drillthrough"} for n, f, _ in names]
     p = Page("entries", "Entries", type="Drillthrough", filterConfig={"filters": filters}, visibility="HiddenInViewMode",
              pageBinding={"name": "entriesbinding", "type": "Drillthrough", "parameters": [{"name": f"Param_{n}", "boundFilter": n, "fieldExpr": field(f)} for n, f, _ in names]})
-    p.add("back", "actionButton", (28, 8, 90, 32), objects={"icon": [{"properties": {"shapeType": lit("back")}, "selector": {"id": "default"}}], "outline": [{"properties": {"show": lit(False)}}]},
+    p.add("back", "actionButton", (28, 8, 90, 32), objects={"icon": [{"properties": {"shapeType": lit("back"), "lineColor": colour(INK)}, "selector": {"id": "default"}}], "fill": [{"properties": {"show": lit(False)}}], "outline": [{"properties": {"show": lit(False)}}]},
           container={**frame(alt="Back to the page you came from"), "visualLink": [{"properties": {"show": lit(True), "type": lit("Back")}}]})
     p.add("headline", "shape", (28, 48, 1224, 60), objects=NOTHING, container=frame("Headline 7", "Belongs to is the month that a cost is for. It differs from the month of the pack when an invoice came late.", "Headline 7", size=16))
     p.table("entries", (28, 118, 1224, 770), [("Ledger.posted_on", "Posted on", 90), ("Ledger.created_on", "Typed in on", 90), ("Ledger.service_month", "Belongs to", 90), ("Centre.centre", "Cost centre", 110), ("Account.account_name", "Account", 170), ("Ledger.description", "Description", 280),

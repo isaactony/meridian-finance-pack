@@ -146,7 +146,7 @@ for m in MONTHS:
         L.post(last(m), [(7000, c, -(v - (3100 if vacancy else 0)) * (1.035 if y26 else 1) * noise(0.004))], "Payroll", "Salaries", 1200)
     ads = AD[m.month] * 1000 * (1.05 if y26 else 1) * noise(0.03)
     if m == D("2025-11-01"):
-        ads += 21500                                                         # extra Black Friday advertising
+        L.post(last(m), [(7010, "HO2", -21500)], "Payables", "Extra Black Friday advertising", 2100, supplier="Brightside Media", invoice=f"BM-{m:%y%m}-3")
     L.post(last(m), [(7010, "HO2", -ads)], "Payables", "Advertising", 2100, supplier="Brightside Media", invoice=f"BM-{m:%y%m}-1")
     L.post(last(m), [(7020, "HO3", -(7400 if y26 else 7000) * noise(0.02))], "Payables", "Software licences", 2100, supplier="Various software", invoice=f"SW-{m:%y%m}-1")
     if m.month in (6, 9, 12, 3):
