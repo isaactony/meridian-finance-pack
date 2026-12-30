@@ -109,6 +109,8 @@ add("Comments", "Written by", "IF ( HASONEVALUE ( 'Line'[line] ) && [Needs a com
 add("Comments", "Comments missing", """COUNTROWS ( FILTER ( VALUES ( 'Line'[line] ), [Comment] = "No comment yet" ) ) + 0""", "0")
 add("Comments", "Colour of comment", """IF ( [Comment] = "No comment yet", "#c2410c", "#1b2733" )""")
 
+add("Comments", "Difference of a large line", "IF ( CALCULATE ( [Needs a comment], REMOVEFILTERS ( 'Centre' ) ) = 1, [Difference] )", POUNDS)
+
 # ---- checks before the pack goes out. An effect is what putting it right would add to the month's profit.
 ALL_PROFIT = "'Account'[account] >= 4000"
 add("Checks", "Sales not in the ledger", """
@@ -161,6 +163,7 @@ SWITCH (
     0
 )""", POUNDS)
 add("Checks", "Corrected profit", "[Profit: Actual] + SUMX ( ALL ( 'Check'[check_sort] ), [Check effect] )", POUNDS)
+add("Checks", "Reported profit", "[Profit: Actual] + 0", POUNDS)
 add("Checks", "Check failed", """
 SWITCH (
     SELECTEDVALUE ( 'Check'[check_sort] ),
@@ -194,7 +197,7 @@ VAR failed = [Check failed]
 RETURN
     SWITCH (
         SELECTEDVALUE ( 'Check'[check_sort] ),
-        1, IF ( failed = 1, "The sales of " & [Days missing] & " day are missing for " & noDay, "Every shop and day of the tills is in the ledger" ),
+        1, IF ( failed = 1, "The sales of " & [Days missing] & IF ( [Days missing] = 1, " day are", " days are" ) & " missing for " & noDay, "Every shop and day of the tills is in the ledger" ),
         2, IF ( failed = 1, [Journals out of balance] & " journals do not add up to zero", "All " & FORMAT ( DISTINCTCOUNT ( 'Ledger'[journal_id] ), "#,0" ) & " journals add up to zero" ),
         3, IF ( failed = 1, {W("[Changed after closing]")} & " was entered into a closed month, and belongs in this one", "Earlier months still show what was reported" ),
         4, IF ( failed = 1, noCost & " has no cost for something it pays every month", "Wages, rent, business rates and energy are there for every shop" ),
@@ -207,8 +210,8 @@ RETURN
 # ---- one row for each cost centre
 for n in ("Actual", "Budget", "Actual YTD", "Budget YTD", "Last year"):
     add("Cost centres", f"Result: {n}", f"IF ( NOT ISBLANK ( [Profit: {n}] ), [Profit: {n}] )", THOUSANDS)
-add("Cost centres", "Result: difference", "[Profit: Actual] - [Profit: Budget]", THOUSANDS)
-add("Cost centres", "Result: difference YTD", "[Profit: Actual YTD] - [Profit: Budget YTD]", THOUSANDS)
+add("Cost centres", "Result: difference", "[Profit: Actual] - [Profit: Budget]", "+#,0,;-#,0,;0")
+add("Cost centres", "Result: difference YTD", "[Profit: Actual YTD] - [Profit: Budget YTD]", "+#,0,;-#,0,;0")
 add("Cost centres", "Shop sales", "[Net sales: Actual]", THOUSANDS)
 add("Cost centres", "Sales on budget", "DIVIDE ( [Net sales: Actual] - [Net sales: Budget], [Net sales: Budget] )", "+0.0%;-0.0%;0.0%")
 add("Cost centres", "Largest reason", f"""
@@ -254,8 +257,8 @@ for n, line in (("net sales", "Net sales"), ("gross profit", "Gross profit"), ("
     )""", THOUSANDS)
 add("Outlook", "Version change", """
 VAR n = SELECTEDVALUE ( 'Version'[version_sort] )
-VAR earlier = CALCULATE ( [Version profit], REMOVEFILTERS ( 'Version' ), 'Version'[version_sort] = n - 1 )
-RETURN IF ( NOT ISBLANK ( [Version profit] ) && NOT ISBLANK ( earlier ), [Version profit] - earlier )""", "+#,0,;-#,0,;0")
+VAR lastVersion = CALCULATE ( [Version profit], REMOVEFILTERS ( 'Version' ), 'Version'[version_sort] = n - 1 )
+RETURN IF ( NOT ISBLANK ( [Version profit] ) && NOT ISBLANK ( lastVersion ), [Version profit] - lastVersion )""", "+#,0,;-#,0,;0")
 
 # ---- entries behind a figure
 add("Entries", "Entry amount", "CALCULATE ( [Ledger amount], 'Account'[account] >= 4000 )", "#,0.00;(#,0.00)")
@@ -269,7 +272,7 @@ VAR worst = TOPN ( 1, steps, [@v], ASC )
 VAR reason = LOWER ( MAXX ( worst, 'Step'[step] ) )
 RETURN
     MAX ( 'Month'[month] ) & " made " & {RESULT("[Profit: Actual]")} & " before tax, " & {K("[Profit: Actual] - [Profit: Budget]")}
-        & IF ( [Profit: Actual] < [Profit: Budget], " below budget, mostly because of ", " above budget. The weakest point was " ) & reason""")
+        & IF ( [Profit: Actual] < [Profit: Budget], " below budget. The largest reason was ", " above budget. The weakest point was " ) & reason""")
 add("Sentences", "Headline 1 note", f"""
 "With the open mistakes put right the month would show " & {RESULT("[Corrected profit]")} & ". The full year is heading for " & {RESULT("[Profit: Outlook]")} & " against a budget of " & {K("[Profit: Budget year]")} & "." """)
 add("Sentences", "Headline 2", f"""
@@ -280,7 +283,7 @@ VAR gone = [Comments missing]
 RETURN n & " lines are far from budget, and " & IF ( gone = 0, "all of them are explained", gone & IF ( gone = 1, " has", " have" ) & " no explanation yet" )""")
 add("Sentences", "Headline 4", """
 VAR belowCost = [Days sold below cost]
-VAR shops = FILTER ( ALL ( 'Centre' ), 'Centre'[kind] <> "Head office" )
+VAR shops = FILTER ( ALLNOBLANKROW ( 'Centre' ), 'Centre'[kind] <> "Head office" )
 VAR losing = COUNTROWS ( FILTER ( shops, [Profit: Actual] < 0 ) ) + 0
 RETURN
     IF ( belowCost > 0, "Goods were sold below cost on " & belowCost & " days, and ", "No day was sold below cost, and " )
@@ -311,12 +314,21 @@ URI = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='{w
 N = 'FORMAT ( {0}, "0.0", "en-US" )'.format
 
 
-def gap_bar(value, scale, test):
+def gap_bar(value, scale, test, words=True):
+    if not words:                                                            # the number has a column of its own
+        return f"""
+VAR gap = {value}
+VAR size = DIVIDE ( ABS ( gap ), {scale} ) * 46
+RETURN
+    IF (
+        {test},
+        "{URI.format(w=100)}<line x1='50' x2='50' y1='0' y2='20' stroke='%239aa7b1'/><rect y='4' height='12' x='" & {N("IF ( gap < 0, 50 - size, 50 )")} & "' width='" & {N("size")} & "' fill='" & IF ( gap < 0, "{HOT}", "{BAR}" ) & "'/></svg>"
+    )"""
     return f"""
 VAR gap = {value}
 VAR biggest = {scale}
 VAR size = DIVIDE ( ABS ( gap ), biggest ) * 42
-VAR ink = IF ( gap < 0, "{HOT}", "{INK}" )
+VAR ink = IF ( gap <= -500, "{HOT}", "{INK}" )
 VAR words = IF ( gap >= 500, "+", IF ( gap <= -500, "-" ) ) & FORMAT ( ABS ( gap ) / 1000, "#,0" )
 RETURN
     IF (
@@ -331,7 +343,9 @@ MONEY_LINE = """HASONEVALUE ( 'Line'[line] ) && SELECTEDVALUE ( 'Line'[kind] ) <
 for tag in ("", " YTD", " year"):
     add("Cell charts", f"Difference bar{tag}", gap_bar(f"[Difference{tag}]", f"MAXX ( FILTER ( ALL ( 'Line' ), 'Line'[kind] <> \"percent\" ), ABS ( [Difference{tag}] ) )", MONEY_LINE), image=True)
 for tag in ("", " YTD"):
-    add("Cell charts", f"Result bar{tag}", gap_bar(f"[Result: difference{tag}]", f"MAXX ( ALLSELECTED ( 'Centre' ), ABS ( [Result: difference{tag}] ) )", "HASONEVALUE ( 'Centre'[centre] ) && NOT ISBLANK ( gap )"), image=True)
+    add("Cell charts", f"Result bar{tag}", gap_bar(f"[Result: difference{tag}]", f"MAXX ( ALLSELECTED ( 'Centre' ), ABS ( [Result: difference{tag}] ) )", "HASONEVALUE ( 'Centre'[centre] ) && NOT ISBLANK ( gap )", words=False), image=True)
+for tag in ("", " YTD"):
+    add("Colours", f"Colour of difference{tag}", f"""IF ( [Result: difference{tag}] <= -500, "#c2410c", "#1b2733" )""")
 add("Colours", "Back of line", """IF ( SELECTEDVALUE ( 'Line'[kind] ) = "total", "#e9edf0", "#ffffff" )""")
 add("Colours", "Colour of result", """IF ( [Result: Actual] < 0, "#c2410c", "#1b2733" )""")
 add("Colours", "Colour of result YTD", """IF ( [Result: Actual YTD] < 0, "#c2410c", "#1b2733" )""")

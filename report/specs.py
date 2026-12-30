@@ -56,7 +56,9 @@ def waterfall():
 
 def year(small=False):
     """Profit of each month: closed months dark, forecast light, budget as a line across each bar."""
-    x = {"field": "month_start", "type": "ordinal", "timeUnit": "yearmonth", "axis": {"format": "%b", "labelAngle": 0, "title": None, "labelPadding": 6}, "scale": {"paddingInner": 0.28, "paddingOuter": 0.1}}
+    name = "slice(timeFormat(datum.value, '%b'), 0, 1)" if small else "timeFormat(datum.value, '%b')"
+    label = f"month(datum.value) == 3 ? [{name}, timeFormat(datum.value, '%Y')] : {name}"
+    x = {"field": "month_start", "type": "ordinal", "timeUnit": "yearmonth", "axis": {"labelAngle": 0, "title": None, "labelPadding": 12, "labelOverlap": False, "labelExpr": label}, "scale": {"paddingInner": 0.28, "paddingOuter": 0.1}}
     y = {"axis": None}
     fill = {"condition": [{"test": "datum.v < 0", "value": HOT}, {"test": "datum.closed == 1", "value": DARK}], "value": BAR}
     layer = [
@@ -76,3 +78,37 @@ def days():
                  layer=[{"mark": {"type": "bar"}, "encoding": {"x": x, "y": q("v", **y), "color": when("datum.v < 0", HOT, BAR), "tooltip": tips}},
                         {"mark": {"type": "rule", "color": "#9aa7b1"}, "encoding": {"y": {"datum": 0, "type": "quantitative"}}},
                         {"mark": {"type": "tick", "color": INK, "thickness": 2, "width": {"band": 1}}, "encoding": {"x": x, "y": q("ly", **y), "tooltip": tips}}])
+
+
+def grid():
+    """Which cost centre caused each large difference. Empty cells had no difference worth showing."""
+    x = {"field": "centre", "type": "nominal", "sort": {"field": "cost_centre", "op": "min"}, "axis": {"title": None, "orient": "top", "labelAngle": -35, "labelPadding": 4, "labelFontSize": 11, "labelLimit": 120}}
+    y = {"field": "line", "type": "nominal", "sort": {"field": "line_sort", "op": "min"}, "axis": {"title": None, "labelPadding": 8, "labelLimit": 180, "labelColor": INK}}
+    tips = [{"field": "line", "title": "Line"}, {"field": "centre", "title": "Cost centre"}, {"field": "words", "title": "Difference"}]
+    colours = {"field": "share", "type": "quantitative", "legend": None, "scale": {"domain": [-1, 0, 1], "range": [HOT, "#f4f6f7", "#5b7488"], "clamp": True, "interpolate": "rgb"}}
+    return chart(transform=[{"filter": "isValid(datum['Difference of a large line'])"}] + calc(v="datum['Difference of a large line']", size="abs(datum['Difference of a large line'])") + [{"joinaggregate": [{"op": "max", "field": "size", "as": "most"}]}] + calc(
+        share="(datum.v < 0 ? -1 : 1) * sqrt(abs(datum.v) / datum.most)", words=money("datum.v", True), short="abs(datum.v) < 500 ? '' : (datum.v < 0 ? '−' : '+') + format(abs(datum.v) / 1000, '.0f')"),
+        layer=[{"mark": {"type": "rect", "stroke": "#ffffff", "strokeWidth": 2}, "encoding": {"x": x, "y": y, "color": colours, "tooltip": tips}},
+               {"mark": {"type": "text", "fontSize": 11}, "encoding": {"x": x, "y": y, "text": {"field": "short"}, "color": when("abs(datum.share) > 0.62", "#ffffff", INK)}}])
+
+
+def corrected():
+    """Reported profit, then the effect of every mistake, then the profit with all of them put right."""
+    x = o("place", axis=None, scale={"paddingInner": 0.3, "paddingOuter": 0.1})
+    y = {"axis": None, "scale": {"nice": False}}
+    effects = [{"filter": "datum.effect != 0"}]
+    first = [{"filter": "datum.check_sort == 1"}] + calc(place="0", a="datum.reported", b="0", name="'Reported'", words=money("datum.reported"), kind="'whole'")
+    last = [{"filter": "datum.check_sort == 1"}] + calc(place="99", a="datum.reported + datum.all", b="0", name="'Corrected'", words=money("datum.reported + datum.all"), kind="'whole'")
+    middle = effects + calc(place="datum.check_sort", a="datum.reported + datum.run", b="datum.reported + datum.run - datum.effect", name="datum.check", words=money("datum.effect", True), kind="datum.effect < 0 ? 'less' : 'more'")
+    colours = {"field": "kind", "type": "nominal", "legend": None, "scale": {"domain": ["whole", "more", "less"], "range": [DARK, BAR, HOT]}}
+    layers = []
+    for part in (first, middle, last):
+        after = part + calc(upper="max(datum.a, datum.b)", floor="min(0, datum.a, datum.b)")
+        layers += [
+            {"transform": after, "mark": {"type": "bar"}, "encoding": {"x": x, "y": q("a", **y), "y2": {"field": "b"}, "color": colours, "tooltip": [{"field": "name", "title": "Step"}, {"field": "words", "title": "Amount"}]}},
+            {"transform": after, "mark": {"type": "text", "dy": -8, "fontWeight": 600}, "encoding": {"x": x, "y": q("upper", **y), "text": {"field": "words"}, "color": when("datum.kind == 'less'", HOT, INK)}},
+            {"transform": after, "mark": {"type": "text", "baseline": "top", "dy": 8, "fontSize": 11, "color": MUTED}, "encoding": {"x": x, "y": q("bottom", **y), "text": {"field": "name"}}}]
+    return chart(transform=calc(effect="datum['Check effect']", reported="datum['Reported profit']") + [
+        {"window": [{"op": "sum", "field": "effect", "as": "run"}], "sort": [{"field": "check_sort"}]}, {"joinaggregate": [{"op": "sum", "field": "effect", "as": "all"}, {"op": "min", "field": "run", "as": "least"}]}] + calc(
+        bottom="min(0, datum.reported + datum.least, datum.reported + datum.all)"),
+        layer=[{"mark": {"type": "rule", "color": "#9aa7b1"}, "encoding": {"y": {"datum": 0, "type": "quantitative", **y}}}] + layers)

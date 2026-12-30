@@ -114,7 +114,8 @@ class Page:
     def top(self, headline, sub):
         """What every page starts with: page tabs, the month and a sentence written by a measure."""
         on, off = {"id": "selected"}, {"id": "default"}
-        self.add("tabs", "pageNavigator", (22, 8, 800, 34), objects={
+        self.add("tabs", "pageNavigator", (22, 8, 900, 34), objects={
+            "pages": [{"properties": {"showHiddenPages": lit(False), "showTooltipPages": lit(False)}}],
             "layout": [{"properties": {"cellPadding": lit(4)}}],
             "text": [{"properties": {"fontColor": colour(MUTED), "fontSize": lit(10)}, "selector": off}, {"properties": {"fontColor": colour(INK), "bold": lit(True), "fontSize": lit(10)}, "selector": on}],
             "fill": [{"properties": {"show": lit(False)}}], "outline": [{"properties": {"show": lit(False)}}],
@@ -167,10 +168,10 @@ def summary():
         for x, tag in ((160, ""), (528, " YTD"), (896, " year")):
             name = f"Card {short}{tag}"
             p.add(f"card{i}{x}", "shape", (x, y, 356, 56), objects=NOTHING, container=frame(name, f"{name} note", name, size=16))
-    p.deneb("bridge", (28, 340, 700, 290), STEPS, specs.waterfall(), "From budget to actual profit", "Profit before tax of the month", "Headline 1")
-    p.deneb("year", (752, 340, 500, 290), YEAR, specs.year(small=True), "Profit by month", "Dark is closed, light is forecast, and the line is the budget", "Profit before tax for each month of the year with the budget")
-    p.table("why", (28, 642, 1224, 250), [("Line.line", "Line", 170), ("Difference bar", "Difference, £k", 150), ("Comment", "What the budget owner says", 720), ("Written by", "Written by", 170)], "What explains it", None,
-            "The lines that are far from budget, with the comment of the person responsible", colours=[("Comment", "Colour of comment")], row=3, filters=[only_needed()])
+    p.deneb("bridge", (28, 336, 700, 262), STEPS, specs.waterfall(), "From budget to actual profit", "Profit before tax of the month", "Headline 1")
+    p.deneb("year", (752, 336, 500, 262), YEAR, specs.year(small=True), "Profit by month", "Orange is a loss, light is forecast, and the line is the budget", "Profit before tax for each month of the year with the budget")
+    p.table("why", (28, 604, 1224, 292), [("Line.line", "Line", 170), ("Difference bar", "Difference, £k", 150), ("Comment", "What the budget owner says", 720), ("Written by", "Written by", 170)], "What explains it", None,
+            "The lines that are far from budget, with the comment of the person responsible", colours=[("Comment", "Colour of comment")], row=3, wrap=True, filters=[only_needed()])
     return p
 
 
@@ -183,21 +184,23 @@ def only_needed():
 def profit_and_loss():
     p = Page("profitandloss", "Profit and loss")
     p.top("Headline 2", "Thousands of pounds. Costs are in brackets, and a bar to the left is bad for profit. Right-click a line and choose Drill through for the entries behind it.")
-    n = [("Actual", 68), ("Budget", 68), ("Difference bar", 150), ("Last year", 72)]
-    columns = [("Line.line", "", 210)] + [(f"{c}{tag}", h, w) for tag in ("", " YTD") for (c, w), h in zip(n, ("Actual", "Budget", "Difference", "Last year"))] + [
-        ("Outlook", "Outlook", 72), ("Budget year", "Budget", 72), ("Difference bar year", "Difference", 146)]
-    for x, w, text in ((240, 350, "This month"), (598, 350, "Year to date"), (956, 290, "Full year")):
+    n = [("Actual", 70), ("Last year", 70), ("Budget", 70), ("Difference bar", 140)]
+    columns = [("Line.line", "Line", 232)] + [(f"{c}{tag}", h, w) for tag in ("", " YTD") for (c, w), h in zip(n, ("Actual", "Last year", "Budget", "Difference"))] + [
+        ("Outlook", "Outlook", 72), ("Budget year", "Budget", 72), ("Difference bar year", "Difference", 140)]
+    for x, w, text in ((262, 340, "This month"), (612, 340, "Year to date"), (962, 280, "Full year")):
         p.label(f"span{x}", (x, 120, w, 22), text)
     p.table("lines", (28, 144, 1224, 748), columns, None, None, "Profit and loss account with actual, budget, difference and last year for the month and the year to date, and the outlook for the full year", sort=("Line.line", "Ascending"),
-            row=4, backs="Back of line")
+            row=4, image=(20, 132), backs="Back of line")
     return p
 
 
 def comments():
     p = Page("comments", "Comments")
     p.top("Headline 3", "A line needs a comment when it is at least £5k and 5 percent away from budget.")
-    p.table("comments", (28, 124, 1224, 600), [("Line.line", "Line", 170), ("Actual", "Actual", 70), ("Budget", "Budget", 70), ("Difference bar", "Difference, £k", 150), ("Difference %", "In percent", 72), ("Comment", "What the budget owner says", 510), ("Written by", "Written by", 160)],
-            None, None, "Every line that is far from budget, with its comment", colours=[("Comment", "Colour of comment")], row=8, wrap=True, filters=[only_needed()])
+    p.table("comments", (28, 124, 1224, 370), [("Line.line", "Line", 170), ("Actual", "Actual", 70), ("Budget", "Budget", 70), ("Difference bar", "Difference, £k", 150), ("Difference %", "In percent", 72), ("Comment", "What the budget owner says", 510), ("Written by", "Written by", 160)],
+            None, None, "Every line that is far from budget, with its comment", colours=[("Comment", "Colour of comment")], row=7, wrap=True, filters=[only_needed()])
+    p.deneb("where", (28, 506, 1224, 386), ["Line.line", "Line.line_sort", "Centre.centre", "Centre.cost_centre", "Difference of a large line"], specs.grid(), "Where the differences come from",
+            "Thousands of pounds against budget for each large line and cost centre. Orange is bad for profit", "Difference against budget for each large line and cost centre")
     return p
 
 
@@ -206,17 +209,17 @@ def shops():
     p.top("Headline 4", "Profit of a shop is after its own costs. Right-click a shop and choose Drill through for its entries.")
     p.deneb("days", (28, 122, 1224, 250), ["Tills.day_of_month", "Gross profit of the day", "Gross profit a year before", "Discount of the day", "Discount a year before"], specs.days(), "Gross profit of each day, from the tills",
             "The line is the same day a year before. Orange days were sold below cost", "Gross profit for each day of the month and the same day a year before")
-    p.table("shops", (28, 380, 1224, 516), [("Centre.centre", "Cost centre", 130), ("Shop sales", "Net sales, £k", 90), ("Sales on budget", "Sales on budget", 96), ("Result: Actual", "Profit, £k", 76), ("Result: Budget", "Budget", 72), ("Result bar", "Difference", 150),
-                                            ("Largest reason", "Largest shortfall", 190), ("Result: Actual YTD", "Profit, year to date", 100), ("Result: Budget YTD", "Budget", 72), ("Result bar YTD", "Difference", 150)],
-            None, None, "Net sales and profit of each cost centre against budget, for the month and the year to date", sort=("Result: difference", "Ascending"), row=1, text=9, image=(18, 135),
-            colours=[("Result: Actual", "Colour of result"), ("Result: Actual YTD", "Colour of result YTD")])
+    p.table("shops", (28, 380, 1224, 516), [("Centre.centre", "Cost centre", 130), ("Shop sales", "Net sales, £k", 90), ("Sales on budget", "Sales on budget", 96), ("Result: Actual", "Profit, £k", 76), ("Result: Budget", "Budget", 72), ("Result: difference", "Difference", 76), ("Result bar", " ", 110),
+                                            ("Largest reason", "Largest shortfall", 190), ("Result: Actual YTD", "Profit, year to date", 100), ("Result: Budget YTD", "Budget", 72), ("Result: difference YTD", "Difference", 76), ("Result bar YTD", "  ", 110)],
+            None, None, "Net sales and profit of each cost centre against budget, for the month and the year to date", sort=("Result: difference", "Ascending"), row=1, text=9, image=(18, 100),
+            colours=[("Result: Actual", "Colour of result"), ("Result: Actual YTD", "Colour of result YTD"), ("Result: difference", "Colour of difference"), ("Result: difference YTD", "Colour of difference YTD")])
     return p
 
 
 def outlook():
     p = Page("outlook", "Outlook")
     p.top("Headline 5", "Closed months are actual. The forecast is made again after June, September and December, from what is known at that time.")
-    p.deneb("year", (28, 124, 1224, 420), YEAR, specs.year(), "Profit before tax by month", "Dark is closed, light is forecast, and the line is the budget", "Profit before tax for each month of the year with the budget")
+    p.deneb("year", (28, 124, 1224, 420), YEAR, specs.year(), "Profit before tax by month", "Orange is a loss, light is forecast, and the line is the budget", "Profit before tax for each month of the year with the budget")
     p.table("versions", (28, 560, 1224, 220), [("Version.version", "Version", 260), ("Version.known_to", "Last closed month", 170), ("Version net sales", "Net sales, £k", 170), ("Version gross profit", "Gross profit, £k", 170), ("Version profit", "Profit before tax, £k", 190), ("Version change", "Change from the one before", 200)],
             "How the expected year has moved", "Every version covers April 2025 to March 2026", "Full year net sales, gross profit and profit in the budget and in each forecast", row=6)
     return p
@@ -225,8 +228,10 @@ def outlook():
 def checks():
     p = Page("checks", "Checks")
     p.top("Headline 6", "Eight checks run before the pack goes out. The effect is what putting it right would add to the month's profit.")
-    p.table("checks", (28, 124, 1224, 420), [("Check.check", "Check", 260), ("Check result", "Result", 110), ("Check note", "What it found", 700), ("Check effect", "Effect on profit", 130)], None, None, "Eight checks with their result, what they found and the effect on profit",
+    p.table("checks", (28, 124, 1224, 372), [("Check.check", "Check", 260), ("Check result", "Result", 110), ("Check note", "What it found", 700), ("Check effect", "Effect on profit", 130)], None, None, "Eight checks with their result, what they found and the effect on profit",
             sort=("Check.check", "Ascending"), row=8, wrap=True, colours=[("Check result", "Colour of check")])
+    p.deneb("corrected", (28, 512, 1224, 380), ["Check.check", "Check.check_sort", "Check effect", "Reported profit"], specs.corrected(), "From reported to corrected profit",
+            "Only the checks that change profit are shown", "Reported profit, the effect of each mistake, and the profit with all of them put right")
     return p
 
 
