@@ -33,7 +33,7 @@ def check(root, model, workspace):
         if got is None or abs(got - want) > (0.0005 if abs(want) < 2 and abs(got) < 2 else 1):
             problems.append(f"{what}: {got} should be {want}")
     with ThreadPoolExecutor(6) as pool:                                      # does every measure calculate at all?
-        for n, got in zip(M, pool.map(lambda n: ask(f"EVALUATE CALCULATETABLE ( ROW ( \"v\", [{n}] ), 'Month'[month] = \"December 2025\", 'Line'[line] = \"Marketing\", 'Check'[check_sort] = 1, Step[step_sort] = 2 )"), M)):
+        for n, got in zip(M, pool.map(lambda n: ask(f"EVALUATE CALCULATETABLE ( ROW ( \"v\", [{n}] ), 'Month'[month] = \"December 2025\", 'Line'[line] = \"Marketing\", 'Check'[check_sort] = 1, 'Step'[step_sort] = 2 )"), M)):
             if isinstance(got, str):
                 problems.append(f"{n}: {got[:300]}")
     for month, want in expected.items():

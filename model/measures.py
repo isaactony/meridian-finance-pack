@@ -28,18 +28,18 @@ def span(expression, condition):
 
 # ---- amounts of the accounts behind the current line
 def of_line(table, extra=""):
-    return f"CALCULATE ( SUM ( {table}[amount] ), TREATAS ( VALUES ( 'Line account'[account] ), Account[account] ){extra} )"
+    return f"CALCULATE ( SUM ( '{table}'[amount] ), TREATAS ( VALUES ( 'Line account'[account] ), 'Account'[account] ){extra} )"
 
 
 add("Amounts", "Ledger amount", of_line("Ledger"), POUNDS)
-add("Amounts", "Budget amount", of_line("Plan", ', Version[version] = "Budget"'), POUNDS)
+add("Amounts", "Budget amount", of_line("Plan", ', 'Version'[version] = "Budget"'), POUNDS)
 add("Amounts", "Forecast to come", """
-VAR latest = MAXX ( FILTER ( ALL ( Version ), Version[version] <> "Budget" && Version[known_to] <= MAX ( 'Month'[month_start] ) ), Version[version_sort] )
+VAR latest = MAXX ( FILTER ( ALL ( 'Version' ), 'Version'[version] <> "Budget" && 'Version'[known_to] <= MAX ( 'Month'[month_start] ) ), 'Version'[version_sort] )
 """[1:] + PICKED + """RETURN
     CALCULATE (
-        SUM ( Plan[amount] ),
-        TREATAS ( VALUES ( 'Line account'[account] ), Account[account] ),
-        REMOVEFILTERS ( Version ), Version[version_sort] = latest,
+        SUM ( 'Plan'[amount] ),
+        TREATAS ( VALUES ( 'Line account'[account] ), 'Account'[account] ),
+        REMOVEFILTERS ( 'Version' ), 'Version'[version_sort] = latest,
         REMOVEFILTERS ( 'Month' ), 'Month'[fiscal_year] = thisYear && 'Month'[month_start] > thisMonth
     )""", POUNDS)
 
@@ -82,7 +82,7 @@ VAR refunds = {L("Difference", "Refunds")} + {L("Difference", "Returned goods re
 VAR storeCosts = {" + ".join(L("Difference", n) for n in STORE)}
 RETURN
     SWITCH (
-        SELECTEDVALUE ( Step[step_sort] ),
+        SELECTEDVALUE ( 'Step'[step_sort] ),
         1, [Profit: Budget],
         2, volumeEffect,
         3, discounts,
@@ -92,7 +92,7 @@ RETURN
         7, [Profit: Actual] - [Profit: Budget] - volumeEffect - discounts - refunds - productCost - storeCosts,
         8, [Profit: Actual]
     )""", POUNDS)
-add("Bridge", "Step name", "SELECTEDVALUE ( Step[step] )")
+add("Bridge", "Step name", "SELECTEDVALUE ( 'Step'[step] )")
 
 # ---- comments: which differences need one, and which have none
 add("Comments", "Needs a comment", """
@@ -103,53 +103,53 @@ INT (
 )""", "0")
 add("Comments", "Comments needed", "SUMX ( VALUES ( 'Line'[line] ), [Needs a comment] )", "0")
 add("Comments", "Comment", """
-VAR said = CALCULATE ( MAX ( Comments[comment] ) )
+VAR said = CALCULATE ( MAX ( 'Comments'[comment] ) )
 RETURN IF ( HASONEVALUE ( 'Line'[line] ) && [Needs a comment] = 1, COALESCE ( said, "No comment yet" ) )""")
-add("Comments", "Written by", "IF ( HASONEVALUE ( 'Line'[line] ) && [Needs a comment] = 1, CALCULATE ( MAX ( Comments[owner] ) ) )")
+add("Comments", "Written by", "IF ( HASONEVALUE ( 'Line'[line] ) && [Needs a comment] = 1, CALCULATE ( MAX ( 'Comments'[owner] ) ) )")
 add("Comments", "Comments missing", """COUNTROWS ( FILTER ( VALUES ( 'Line'[line] ), [Comment] = "No comment yet" ) ) + 0""", "0")
 add("Comments", "Colour of comment", """IF ( [Comment] = "No comment yet", "#c2410c", "#1b2733" )""")
 
 # ---- checks before the pack goes out. An effect is what putting it right would add to the month's profit.
 ALL_PROFIT = "Account[account] >= 4000"
 add("Checks", "Sales not in the ledger", """
-VAR tills = SUM ( Tills[gross_sales] ) - SUM ( Tills[discount] ) - SUM ( Tills[refund] ) - SUM ( Tills[cost] ) + SUM ( Tills[restocked] )
-RETURN ROUND ( tills - CALCULATE ( SUM ( Ledger[amount] ), Account[account] >= 4000 && Account[account] < 6000 ), 2 )""", POUNDS)
+VAR tills = SUM ( 'Tills'[gross_sales] ) - SUM ( 'Tills'[discount] ) - SUM ( 'Tills'[refund] ) - SUM ( 'Tills'[cost] ) + SUM ( 'Tills'[restocked] )
+RETURN ROUND ( tills - CALCULATE ( SUM ( 'Ledger'[amount] ), 'Account'[account] >= 4000 && 'Account'[account] < 6000 ), 2 )""", POUNDS)
 add("Checks", "Days missing", """
 COUNTROWS (
     FILTER (
-        SUMMARIZE ( Tills, Tills[date], Tills[cost_centre] ),
-        VAR d = Tills[date]
-        VAR c = Tills[cost_centre]
-        VAR sold = CALCULATE ( SUM ( Tills[gross_sales] ) )
-        RETURN sold > 0 && ISEMPTY ( CALCULATETABLE ( Ledger, REMOVEFILTERS ( Tills ), Ledger[posted_on] = d, Ledger[cost_centre] = c, Ledger[account] = 4000 ) )
+        SUMMARIZE ( 'Tills', 'Tills'[date], 'Tills'[cost_centre] ),
+        VAR d = 'Tills'[date]
+        VAR c = 'Tills'[cost_centre]
+        VAR sold = CALCULATE ( SUM ( 'Tills'[gross_sales] ) )
+        RETURN sold > 0 && ISEMPTY ( CALCULATETABLE ( 'Ledger', REMOVEFILTERS ( 'Tills' ), 'Ledger'[posted_on] = d, 'Ledger'[cost_centre] = c, 'Ledger'[account] = 4000 ) )
     )
 ) + 0""", "0")
-add("Checks", "Journals out of balance", "COUNTROWS ( FILTER ( VALUES ( Ledger[journal_id] ), ABS ( CALCULATE ( SUM ( Ledger[amount] ) ) ) > 0.005 ) ) + 0", "0")
+add("Checks", "Journals out of balance", "COUNTROWS ( FILTER ( VALUES ( 'Ledger'[journal_id] ), ABS ( CALCULATE ( SUM ( 'Ledger'[amount] ) ) ) > 0.005 ) ) + 0", "0")
 add("Checks", "Changed after closing", PICKED + f"""VAR closed = MAX ( 'Month'[close_date] )
 VAR asItIs =
-    CALCULATE ( SUM ( Ledger[amount] ), {ALL_PROFIT}, Ledger[created_on] <= closed, REMOVEFILTERS ( 'Month' ), 'Month'[month_start] < thisMonth )
-VAR atClose = CALCULATE ( SUM ( Locked[amount] ), REMOVEFILTERS ( 'Month' ), 'Month'[month_start] < thisMonth )
+    CALCULATE ( SUM ( 'Ledger'[amount] ), {ALL_PROFIT}, 'Ledger'[created_on] <= closed, REMOVEFILTERS ( 'Month' ), 'Month'[month_start] < thisMonth )
+VAR atClose = CALCULATE ( SUM ( 'Locked'[amount] ), REMOVEFILTERS ( 'Month' ), 'Month'[month_start] < thisMonth )
 RETURN ROUND ( asItIs - atClose, 2 )""", POUNDS)
 add("Checks", "Regular costs missing", """
 SUMX (
     FILTER (
-        CROSSJOIN ( VALUES ( Centre[cost_centre] ), FILTER ( ALL ( Account[account] ), Account[account] IN { 6000, 6010, 6020, 6030 } ) ),
-        VAR planned = CALCULATE ( SUM ( Plan[amount] ), Version[version] = "Budget" )
-        RETURN planned <> 0 && ABS ( CALCULATE ( SUM ( Ledger[amount] ) ) ) < 0.4 * ABS ( planned )
+        CROSSJOIN ( VALUES ( 'Centre'[cost_centre] ), FILTER ( ALL ( 'Account'[account] ), 'Account'[account] IN { 6000, 6010, 6020, 6030 } ) ),
+        VAR planned = CALCULATE ( SUM ( 'Plan'[amount] ), 'Version'[version] = "Budget" )
+        RETURN planned <> 0 && ABS ( CALCULATE ( SUM ( 'Ledger'[amount] ) ) ) < 0.4 * ABS ( planned )
     ),
-    CALCULATE ( SUM ( Plan[amount] ), Version[version] = "Budget" ) - CALCULATE ( SUM ( Ledger[amount] ) )
+    CALCULATE ( SUM ( 'Plan'[amount] ), 'Version'[version] = "Budget" ) - CALCULATE ( SUM ( 'Ledger'[amount] ) )
 ) + 0""", POUNDS)
 add("Checks", "Entered twice", f"""
 VAR invoices =
     ADDCOLUMNS (
-        CALCULATETABLE ( SUMMARIZE ( Ledger, Ledger[supplier], Ledger[invoice_no] ), {ALL_PROFIT}, NOT ISBLANK ( Ledger[invoice_no] ) ),
-        "@journals", CALCULATE ( DISTINCTCOUNT ( Ledger[journal_id] ), {ALL_PROFIT} ),
-        "@amount", CALCULATE ( SUM ( Ledger[amount] ), {ALL_PROFIT} )
+        CALCULATETABLE ( SUMMARIZE ( 'Ledger', 'Ledger'[supplier], 'Ledger'[invoice_no] ), {ALL_PROFIT}, NOT ISBLANK ( 'Ledger'[invoice_no] ) ),
+        "@journals", CALCULATE ( DISTINCTCOUNT ( 'Ledger'[journal_id] ), {ALL_PROFIT} ),
+        "@amount", CALCULATE ( SUM ( 'Ledger'[amount] ), {ALL_PROFIT} )
     )
 RETURN - SUMX ( FILTER ( invoices, [@journals] > 1 ), [@amount] * DIVIDE ( [@journals] - 1, [@journals] ) ) + 0""", POUNDS)
 add("Checks", "Head office costs on a shop", """
-CALCULATE ( SUM ( Ledger[amount] ), Account[section] = "Central costs", Centre[kind] <> "Head office" ) + 0""", POUNDS)
-add("Checks", "Costs of earlier months", f"CALCULATE ( SUM ( Ledger[amount] ), {ALL_PROFIT}, FILTER ( ALL ( Ledger[service_month], Ledger[period] ), Ledger[service_month] < Ledger[period] ) ) + 0", POUNDS)
+CALCULATE ( SUM ( 'Ledger'[amount] ), 'Account'[section] = "Central costs", 'Centre'[kind] <> "Head office" ) + 0""", POUNDS)
+add("Checks", "Costs of earlier months", f"CALCULATE ( SUM ( 'Ledger'[amount] ), {ALL_PROFIT}, FILTER ( ALL ( 'Ledger'[service_month], 'Ledger'[period] ), 'Ledger'[service_month] < 'Ledger'[period] ) ) + 0", POUNDS)
 add("Checks", "Check effect", """
 SWITCH (
     SELECTEDVALUE ( 'Check'[check_sort] ),
@@ -180,22 +180,22 @@ W = lambda m: f"""FORMAT ( ABS ( {m} ), "£#,0" )"""                            
 add("Checks", "Check note", f"""
 VAR shop =
     CONCATENATEX (
-        FILTER ( VALUES ( Centre[centre] ), CALCULATE ( SUM ( Ledger[amount] ), Account[section] = "Central costs", Centre[kind] <> "Head office" ) < 0 ), Centre[centre], ", " )
-VAR noDay = CONCATENATEX ( FILTER ( VALUES ( Centre[centre] ), [Days missing] > 0 ), Centre[centre], ", " )
-VAR noCost = CONCATENATEX ( FILTER ( VALUES ( Centre[centre] ), ABS ( [Regular costs missing] ) > 1 ), Centre[centre], ", " )
+        FILTER ( VALUES ( 'Centre'[centre] ), CALCULATE ( SUM ( 'Ledger'[amount] ), 'Account'[section] = "Central costs", 'Centre'[kind] <> "Head office" ) < 0 ), 'Centre'[centre], ", " )
+VAR noDay = CONCATENATEX ( FILTER ( VALUES ( 'Centre'[centre] ), [Days missing] > 0 ), 'Centre'[centre], ", " )
+VAR noCost = CONCATENATEX ( FILTER ( VALUES ( 'Centre'[centre] ), ABS ( [Regular costs missing] ) > 1 ), 'Centre'[centre], ", " )
 VAR twice =
     CONCATENATEX (
         FILTER (
-            CALCULATETABLE ( SUMMARIZE ( Ledger, Ledger[supplier], Ledger[invoice_no] ), {ALL_PROFIT}, NOT ISBLANK ( Ledger[invoice_no] ) ),
-            CALCULATE ( DISTINCTCOUNT ( Ledger[journal_id] ), {ALL_PROFIT} ) > 1 ),
-        Ledger[supplier] & " " & Ledger[invoice_no], ", " )
+            CALCULATETABLE ( SUMMARIZE ( 'Ledger', 'Ledger'[supplier], 'Ledger'[invoice_no] ), {ALL_PROFIT}, NOT ISBLANK ( 'Ledger'[invoice_no] ) ),
+            CALCULATE ( DISTINCTCOUNT ( 'Ledger'[journal_id] ), {ALL_PROFIT} ) > 1 ),
+        'Ledger'[supplier] & " " & 'Ledger'[invoice_no], ", " )
 VAR silent = CONCATENATEX ( FILTER ( VALUES ( 'Line'[line] ), [Comment] = "No comment yet" ), 'Line'[line], ", " )
 VAR failed = [Check failed]
 RETURN
     SWITCH (
         SELECTEDVALUE ( 'Check'[check_sort] ),
         1, IF ( failed = 1, "The sales of " & [Days missing] & " day are missing for " & noDay, "Every shop and day of the tills is in the ledger" ),
-        2, IF ( failed = 1, [Journals out of balance] & " journals do not add up to zero", "All " & FORMAT ( DISTINCTCOUNT ( Ledger[journal_id] ), "#,0" ) & " journals add up to zero" ),
+        2, IF ( failed = 1, [Journals out of balance] & " journals do not add up to zero", "All " & FORMAT ( DISTINCTCOUNT ( 'Ledger'[journal_id] ), "#,0" ) & " journals add up to zero" ),
         3, IF ( failed = 1, {W("[Changed after closing]")} & " was entered into a closed month, and belongs in this one", "Earlier months still show what was reported" ),
         4, IF ( failed = 1, noCost & " has no cost for something it pays every month", "Wages, rent, business rates and energy are there for every shop" ),
         5, IF ( failed = 1, twice & " was entered twice", "Every supplier invoice appears once" ),
@@ -219,54 +219,54 @@ VAR worst = TOPN ( 1, reasons, [@gap], ASC )
 RETURN IF ( [Result: difference] < 0, MAXX ( worst, 'Line'[line] ) )""")
 
 # ---- profit by day, from the tills
-DAY = "SUM ( Tills[gross_sales] ) - SUM ( Tills[discount] ) - SUM ( Tills[cost] )"
+DAY = "SUM ( 'Tills'[gross_sales] ) - SUM ( 'Tills'[discount] ) - SUM ( 'Tills'[cost] )"
 add("Days", "Gross profit of the day", DAY, POUNDS)
 add("Days", "Gross profit a year before", PICKED + f"RETURN CALCULATE ( {DAY}, REMOVEFILTERS ( 'Month' ), 'Month'[month_start] = EDATE ( thisMonth, -12 ) )", POUNDS)
-add("Days", "Discount of the day", "DIVIDE ( SUM ( Tills[discount] ), SUM ( Tills[gross_sales] ) )", PCT)
+add("Days", "Discount of the day", "DIVIDE ( SUM ( 'Tills'[discount] ), SUM ( 'Tills'[gross_sales] ) )", PCT)
 add("Days", "Discount a year before", PICKED + "RETURN CALCULATE ( [Discount of the day], REMOVEFILTERS ( 'Month' ), 'Month'[month_start] = EDATE ( thisMonth, -12 ) )", PCT)
-add("Days", "Days sold below cost", "COUNTROWS ( FILTER ( VALUES ( Tills[day_of_month] ), [Gross profit of the day] < 0 ) ) + 0", "0")
+add("Days", "Days sold below cost", "COUNTROWS ( FILTER ( VALUES ( 'Tills'[day_of_month] ), [Gross profit of the day] < 0 ) ) + 0", "0")
 
 # ---- the year: months that are closed, and months to come
 add("Outlook", "Year month profit", """
 VAR m = SELECTEDVALUE ( 'Year month'[month_start] )
 VAR packMonth = MAX ( 'Month'[month_start] )
-VAR latest = MAXX ( FILTER ( ALL ( Version ), Version[version] <> "Budget" && Version[known_to] <= packMonth ), Version[version_sort] )
+VAR latest = MAXX ( FILTER ( ALL ( 'Version' ), 'Version'[version] <> "Budget" && 'Version'[known_to] <= packMonth ), 'Version'[version_sort] )
 RETURN
     IF (
         m <= packMonth,
-        CALCULATE ( SUM ( Ledger[amount] ), Account[account] >= 4000, REMOVEFILTERS ( 'Month' ), 'Month'[month_start] = m ),
-        CALCULATE ( SUM ( Plan[amount] ), REMOVEFILTERS ( Version ), Version[version_sort] = latest, REMOVEFILTERS ( 'Month' ), 'Month'[month_start] = m )
+        CALCULATE ( SUM ( 'Ledger'[amount] ), 'Account'[account] >= 4000, REMOVEFILTERS ( 'Month' ), 'Month'[month_start] = m ),
+        CALCULATE ( SUM ( 'Plan'[amount] ), REMOVEFILTERS ( 'Version' ), 'Version'[version_sort] = latest, REMOVEFILTERS ( 'Month' ), 'Month'[month_start] = m )
     )""", POUNDS)
 add("Outlook", "Year month budget", """
 VAR m = SELECTEDVALUE ( 'Year month'[month_start] )
-RETURN CALCULATE ( SUM ( Plan[amount] ), Version[version] = "Budget", REMOVEFILTERS ( 'Month' ), 'Month'[month_start] = m )""", POUNDS)
+RETURN CALCULATE ( SUM ( 'Plan'[amount] ), 'Version'[version] = "Budget", REMOVEFILTERS ( 'Month' ), 'Month'[month_start] = m )""", POUNDS)
 add("Outlook", "Year month closed", "INT ( SELECTEDVALUE ( 'Year month'[month_start] ) <= MAX ( 'Month'[month_start] ) )", "0")
 KNOWN = """
 VAR packMonth = MAX ( 'Month'[month_start] )
 VAR y = MAX ( 'Month'[fiscal_year] )
-VAR isKnown = SELECTEDVALUE ( Version[known_to] ) <= packMonth
+VAR isKnown = SELECTEDVALUE ( 'Version'[known_to] ) <= packMonth
 """
 for n, line in (("net sales", "Net sales"), ("gross profit", "Gross profit"), ("profit", "Profit before tax")):
     add("Outlook", f"Version {n}", KNOWN[1:] + f"""RETURN
     IF (
         isKnown,
-        CALCULATE ( SUM ( Plan[amount] ), CALCULATETABLE ( TREATAS ( VALUES ( 'Line account'[account] ), Account[account] ), REMOVEFILTERS ( 'Line' ), 'Line'[line] = "{line}" ), REMOVEFILTERS ( 'Month' ), 'Month'[fiscal_year] = y )
+        CALCULATE ( SUM ( 'Plan'[amount] ), CALCULATETABLE ( TREATAS ( VALUES ( 'Line account'[account] ), 'Account'[account] ), REMOVEFILTERS ( 'Line' ), 'Line'[line] = "{line}" ), REMOVEFILTERS ( 'Month' ), 'Month'[fiscal_year] = y )
     )""", THOUSANDS)
 add("Outlook", "Version change", """
-VAR n = SELECTEDVALUE ( Version[version_sort] )
-VAR earlier = CALCULATE ( [Version profit], REMOVEFILTERS ( Version ), Version[version_sort] = n - 1 )
+VAR n = SELECTEDVALUE ( 'Version'[version_sort] )
+VAR earlier = CALCULATE ( [Version profit], REMOVEFILTERS ( 'Version' ), 'Version'[version_sort] = n - 1 )
 RETURN IF ( NOT ISBLANK ( [Version profit] ) && NOT ISBLANK ( earlier ), [Version profit] - earlier )""", "+#,0,;-#,0,;0")
 
 # ---- entries behind a figure
-add("Entries", "Entry amount", "CALCULATE ( [Ledger amount], Account[account] >= 4000 )", "#,0.00;(#,0.00)")
+add("Entries", "Entry amount", "CALCULATE ( [Ledger amount], 'Account'[account] >= 4000 )", "#,0.00;(#,0.00)")
 
 # ---- sentences
 K = lambda m: f"""FORMAT ( ABS ( {m} ) / 1000, "£#,0" ) & "k" """.strip()                                               # noqa: E731
 RESULT = lambda m: f"""IF ( {m} < 0, "a loss of ", "a profit of " ) & {K(m)}"""                                         # noqa: E731
 add("Sentences", "Headline 1", f"""
-VAR steps = ADDCOLUMNS ( FILTER ( ALL ( Step ), Step[step_sort] > 1 && Step[step_sort] < 8 ), "@v", [Step value] )
+VAR steps = ADDCOLUMNS ( FILTER ( ALL ( 'Step' ), 'Step'[step_sort] > 1 && 'Step'[step_sort] < 8 ), "@v", [Step value] )
 VAR worst = TOPN ( 1, steps, [@v], ASC )
-VAR reason = LOWER ( MAXX ( worst, Step[step] ) )
+VAR reason = LOWER ( MAXX ( worst, 'Step'[step] ) )
 RETURN
     MAX ( 'Month'[month] ) & " made " & {RESULT("[Profit: Actual]")} & " before tax, " & {K("[Profit: Actual] - [Profit: Budget]")}
         & IF ( [Profit: Actual] < [Profit: Budget], " below budget, mostly because of ", " above budget. The weakest point was " ) & reason""")
@@ -280,7 +280,7 @@ VAR gone = [Comments missing]
 RETURN n & " lines are far from budget, and " & IF ( gone = 0, "all of them are explained", gone & IF ( gone = 1, " has", " have" ) & " no explanation yet" )""")
 add("Sentences", "Headline 4", """
 VAR belowCost = [Days sold below cost]
-VAR shops = FILTER ( ALL ( Centre ), Centre[kind] <> "Head office" )
+VAR shops = FILTER ( ALL ( 'Centre' ), 'Centre'[kind] <> "Head office" )
 VAR losing = COUNTROWS ( FILTER ( shops, [Profit: Actual] < 0 ) ) + 0
 RETURN
     IF ( belowCost > 0, "Goods were sold below cost on " & belowCost & " days, and ", "No day was sold below cost, and " )
@@ -296,7 +296,7 @@ RETURN
         & " to " & {W("[Corrected profit]")} & IF ( [Corrected profit] < 0, " lost", "" )""")
 add("Sentences", "Headline 7", """
 VAR what = SELECTEDVALUE ( 'Line'[line], "All lines" )
-VAR where_ = SELECTEDVALUE ( Centre[centre], "all cost centres" )
+VAR where_ = SELECTEDVALUE ( 'Centre'[centre], "all cost centres" )
 RETURN "Entries behind " & what & ", " & where_ & ", " & MAX ( 'Month'[month] )""")
 
 # ---- a card for each key figure: the amount, and how it compares
@@ -331,7 +331,7 @@ MONEY_LINE = """HASONEVALUE ( 'Line'[line] ) && SELECTEDVALUE ( 'Line'[kind] ) <
 for tag in ("", " YTD", " year"):
     add("Cell charts", f"Difference bar{tag}", gap_bar(f"[Difference{tag}]", f"MAXX ( FILTER ( ALL ( 'Line' ), 'Line'[kind] <> \"percent\" ), ABS ( [Difference{tag}] ) )", MONEY_LINE), image=True)
 for tag in ("", " YTD"):
-    add("Cell charts", f"Result bar{tag}", gap_bar(f"[Result: difference{tag}]", f"MAXX ( ALLSELECTED ( Centre ), ABS ( [Result: difference{tag}] ) )", "HASONEVALUE ( Centre[centre] ) && NOT ISBLANK ( gap )"), image=True)
+    add("Cell charts", f"Result bar{tag}", gap_bar(f"[Result: difference{tag}]", f"MAXX ( ALLSELECTED ( 'Centre' ), ABS ( [Result: difference{tag}] ) )", "HASONEVALUE ( 'Centre'[centre] ) && NOT ISBLANK ( gap )"), image=True)
 add("Colours", "Back of line", """IF ( SELECTEDVALUE ( 'Line'[kind] ) = "total", "#e9edf0", "#ffffff" )""")
 add("Colours", "Colour of result", """IF ( [Result: Actual] < 0, "#c2410c", "#1b2733" )""")
 add("Colours", "Colour of result YTD", """IF ( [Result: Actual YTD] < 0, "#c2410c", "#1b2733" )""")
